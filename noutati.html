@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('ntw-theme');
+    var wantsDark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (wantsDark) { document.documentElement.setAttribute('data-theme', 'dark'); }
+  } catch (e) {}
+  try {
+    if (localStorage.getItem('ntw-sidebar-collapsed') === '1') {
+      document.documentElement.classList.add('sidebar-collapsed');
+    }
+  } catch (e) {}
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noutăți și anunțuri — The New World</title>
+<meta name="description" content="Jurnalul oficial al serverului The New World: modificări de regulament, evenimente și anunțuri, în ordine cronologică.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <button class="nav-toggle" aria-label="Deschide meniul" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <img src="assets/logo.png" alt="Emblema The New World">
+  <span class="name">Noutăți & anunțuri</span>
+</div>
+
+<div class="shell">
+  <button class="nav-overlay" aria-label="Închide meniul" onclick="document.body.classList.remove('nav-open')"></button>
+  <button class="sidebar-expand-tab" id="sidebarExpandTab" type="button" aria-label="Deschide meniul" title="Deschide meniul">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+  <nav class="sidebar" id="sidebar">
+   <div class="sidebar-resizer" id="sidebarResizer" title="Trage pentru a redimensiona"></div>
+   <div class="sidebar-header">
+    <div class="sidebar-brand" id="sidebarBrand">
+      <img src="assets/logo.png" alt="Emblema The New World">
+      <div class="sidebar-brand-text">
+        <span class="kicker">476 &mdash; 1550 d.Hr.</span>
+        <span class="name">The New World</span>
+      </div>
+      <div class="brand-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Comută tema zi / noapte" title="Zi / Noapte">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5a1 1 0 0 1-1-1V2a1 1 0 1 1 2 0v1.5a1 1 0 0 1-1 1Zm0 15a1 1 0 0 1 1 1V22a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1ZM4.5 12a1 1 0 0 1-1 1H2a1 1 0 1 1 0-2h1.5a1 1 0 0 1 1 1Zm18 0a1 1 0 0 1-1 1h-1.5a1 1 0 1 1 0-2H21a1 1 0 0 1 1 1ZM6.34 6.34a1 1 0 0 1-1.41 0L3.87 5.29a1 1 0 0 1 1.42-1.42l1.05 1.06a1 1 0 0 1 0 1.41Zm12.73 12.73a1 1 0 0 1-1.41 0l-1.05-1.05a1 1 0 0 1 1.41-1.41l1.05 1.05a1 1 0 0 1 0 1.41ZM6.34 17.66a1 1 0 0 1 0 1.41l-1.05 1.05a1 1 0 0 1-1.42-1.41l1.05-1.05a1 1 0 0 1 1.42 0ZM19.07 4.93a1 1 0 0 1 0 1.41l-1.05 1.05a1 1 0 1 1-1.41-1.41l1.05-1.05a1 1 0 0 1 1.41 0ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.742 13.045a8.088 8.088 0 0 1-2.077.273c-4.464 0-8.08-3.616-8.08-8.08 0-1.03.194-2.015.547-2.922a.75.75 0 0 0-.89-1.003C6.2 2.68 3 6.85 3 11.767 3 17.414 7.586 22 13.233 22c4.917 0 9.086-3.2 10.455-7.643a.75.75 0 0 0-.946-.312.75.75 0 0 0 0 1Z"/></svg>
+        </button>
+        <a class="discord-link" href="https://discord.gg/R8yrD8dvjA" target="_blank" rel="noopener noreferrer" aria-label="Alătură-te pe Discord" title="Discord">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.07.07 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.6 12.6 0 0 0-.618-1.25.07.07 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.319 13.58.099 18.058a.08.08 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.08.08 0 0 0 .084-.028 14.2 14.2 0 0 0 1.226-1.994.07.07 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.07.07 0 0 1-.008-.117c.126-.094.252-.192.372-.291a.07.07 0 0 1 .078-.01c3.927 1.793 8.18 1.793 12.061 0a.07.07 0 0 1 .079.009c.12.1.246.198.373.292a.07.07 0 0 1-.006.117 12.3 12.3 0 0 1-1.873.891.07.07 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.08.08 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.08.08 0 0 0 .031-.055c.5-5.177-.838-9.674-3.548-13.66a.06.06 0 0 0-.031-.03ZM8.02 15.33c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.419 0 1.333-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.419 0 1.333-.946 2.419-2.157 2.419Z"/></svg>
+        </a>
+        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" type="button" aria-label="Restrânge meniul" title="Restrânge meniul">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+      <button class="nav-close" aria-label="Închide meniul" onclick="document.body.classList.remove('nav-open')">&#10005;</button>
+    </div>
+
+    <div class="search-box">
+      <input type="search" id="siteSearch" class="search-input" placeholder="Caută în regulament..." autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+
+    <div class="nav-group doc-switch-mobile">
+      <a href="index.html" class="nav-section ">Regulamentul principal</a>
+      <a href="roleplay-economie.html" class="nav-section ">Roleplay &amp; Economie</a>
+      <a href="noutati.html" class="nav-section active">Noutăți &amp; anunțuri</a>
+    </div>
+   </div>
+   <div class="sidebar-scroll">
+<div class="nav-group"><div class="nav-group-title">Introducere</div><ul class="nav-sublist"><li><a href="#cum-funcționează-această-pagină" class="nav-sub">Cum funcționează această pagină</a></li>
+<li><a href="#decembrie-2026-lansarea-site-ului-interactiv" class="nav-sub">17 decembrie 2026 — Lansarea site-ului interactiv</a></li></ul></div>
+   </div>
+  </nav>
+
+  <main class="main" onclick="document.body.classList.remove('nav-open')">
+    <div class="content">
+      <div class="hero">
+        
+<div class="cover-kicker">
+COMPLETARE LA REGULAMENTUL PRINCIPAL
+</div>
+<p><img alt="Emblema The New World" class="cover-logo" src="assets/logo.png"/></p>
+<h1 class="title" id="noutăți-și-anunțuri">NOUTĂȚI ȘI ANUNȚURI</h1>
+<h3 class="subtitle" id="the-new-world-jurnalul-serverului">The New World — Jurnalul serverului</h3>
+<p><em>Modificări de regulament, evenimente și anunțuri oficiale, în ordine cronologică</em></p>
+
+        <div class="hero-actions">
+          
+          
+        </div>
+      </div>
+      <div class="doc-section" id="docsec-intro"><h2 id="cum-funcționează-această-pagină">Cum funcționează această pagină</h2><p>Aici apar, pe măsură ce se întâmplă, toate schimbările aduse regulamentului, evenimentele programate pe server și anunțurile importante ale staff-ului — ca să nu mai fie nevoie să cauți prin istoricul de Discord ce s-a schimbat. Cele mai noi intrări sunt mereu primele.</p><section class="update-entry" id="decembrie-2026-lansarea-site-ului-interactiv">
+<h2>17 decembrie 2026 — Lansarea site-ului interactiv</h2>
+<p><strong>[Anunț]</strong> Regulamentul are acum o casă nouă, în afara Discord-ului: un site complet, cu căutare instantă, un asistent (<strong>Revex</strong>) care răspunde la întrebări despre reguli, legături automate între secțiuni înrudite și un buton de „întoarce-te unde ai rămas” pentru orice trimitere urmată. Site-ul e disponibil și offline, prin GitHub Pages, deci funcționează oricând, de pe orice dispozitiv.</p>
+<p>Dacă ai sugestii despre cum ar trebui să arate sau ce ar trebui să conțină pagina de Noutăți, scrie un tichet pe Discord.</p>
+</section></div>
+      <div class="closing">
+        <p><em>The New World &mdash; o lume medievală construită de jucătorii săi.</em></p>
+        <p><em>Pentru întrebări, tichet pe Discord.</em></p>
+      </div>
+
+      <footer class="site-footer">
+        Noutăți & anunțuri &middot; ediție revizuită, Decembrie 2026
+      </footer>
+    </div>
+  </main>
+</div>
+
+<a href="#" class="to-top" id="toTop" aria-label="&#206;napoi sus">&#8679;</a>
+
+<button type="button" class="return-link" id="returnLink">
+  <span class="return-link-arrow">&#8630;</span>
+  <span class="return-link-label" id="returnLinkLabel">Întoarce-te unde ai rămas</span>
+</button>
+
+<div class="assistant-teaser" id="assistantTeaser">
+  <button type="button" class="assistant-teaser-close" id="assistantTeaserClose" aria-label="Închide">&#10005;</button>
+  <span>Poți să mă întrebi orice despre regulament!</span>
+</div>
+
+<button class="assistant-toggle" id="assistantToggle" type="button" aria-label="Întreabă regulamentul" title="Întreabă regulamentul">
+  <img class="assistant-toggle-icon" src="assets/revex-icon.png" alt="Revex">
+  <span class="assistant-toggle-label">Revex</span>
+</button>
+
+<div class="assistant-panel" id="assistantPanel">
+  <div class="assistant-panel-header">
+    <span>Întreabă regulamentul</span>
+    <button type="button" class="assistant-close" id="assistantClose" aria-label="Închide">&#10005;</button>
+  </div>
+  <p class="assistant-hint" id="assistantHint">Scrie o întrebare în cuvintele tale &mdash; găsesc cele mai apropiate răspunsuri din regulament. Nu ține loc de staff &mdash; pentru dispute sau sancțiuni, tichet pe Discord.</p>
+  <div class="assistant-messages" id="assistantMessages"></div>
+  <form class="assistant-form" id="assistantForm">
+    <input type="text" id="assistantInput" class="assistant-input" placeholder="Ex: pot să fur dintr-o casă încuiată?" autocomplete="off">
+    <button type="submit" class="assistant-submit" aria-label="Trimite">&#8594;</button>
+  </form>
+</div>
+
+<script src="assets/search.js"></script>
+<script>
+(function () {
+  window.addEventListener('scroll', function () {
+    document.getElementById('toTop').classList.toggle('visible', window.scrollY > 500);
+  });
+  document.querySelectorAll('.content table').forEach(function (t) {
+    var wrap = document.createElement('div');
+    wrap.className = 'table-scroll';
+    t.parentNode.insertBefore(wrap, t);
+    wrap.appendChild(t);
+  });
+
+  // ---------- Single-section navigation ----------
+  // Each top-level section (Introducere + fiecare "Secțiunea N") is wrapped in its
+  // own .doc-section div. Only one is shown at a time; picking a link in the
+  // sidebar (or a search result) swaps which one is visible instead of scrolling
+  // through the whole document.
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.doc-section'));
+  var defaultSectionId = sections.length ? sections[0].id : null;
+
+  function sectionIdForAnchor(anchor) {
+    if (!anchor) return null;
+    var el = document.getElementById(anchor);
+    if (!el) return null;
+    var sec = el.closest ? el.closest('.doc-section') : null;
+    return sec ? sec.id : null;
+  }
+
+  function showSectionById(secId) {
+    if (!sections.some(function (s) { return s.id === secId; })) {
+      secId = defaultSectionId;
+    }
+    sections.forEach(function (s) {
+      s.classList.toggle('is-active', s.id === secId);
+    });
+    return secId;
+  }
+
+  function markCurrentNav(secId, anchor) {
+    document.querySelectorAll('.sidebar a.current').forEach(function (a) {
+      a.classList.remove('current');
+    });
+    var bare = secId ? secId.replace(/^docsec-/, '') : '';
+    if (bare) {
+      document.querySelectorAll('.sidebar a[href="#' + bare + '"]').forEach(function (a) {
+        a.classList.add('current');
+      });
+    }
+    if (anchor && anchor !== bare) {
+      document.querySelectorAll('.sidebar a[href="#' + anchor + '"]').forEach(function (a) {
+        a.classList.add('current');
+      });
+    }
+  }
+
+  // ---------- Flash highlight: make the match you searched for jump out ----------
+  // When a search-bar or "Ask the ruleset" result lands you on a section, the
+  // matched word(s) get wrapped in <mark class="ntw-flash"> (pulsing highlight,
+  // see style.css) so you can find them at a glance instead of re-reading the
+  // whole section. Highlights are temporary: cleared on the next navigation and
+  // auto-removed a few seconds after they appear.
+  function clearFlashHighlights() {
+    document.querySelectorAll('mark.ntw-flash').forEach(function (m) {
+      var parent = m.parentNode;
+      if (!parent) return;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+  }
+
+  function highlightTerms(container, terms) {
+    clearFlashHighlights();
+    if (!container || !terms || !terms.length) return null;
+    var norm = typeof window.ntwNormalize === 'function' ? window.ntwNormalize : function (s) { return (s || '').toLowerCase(); };
+    var cleanTerms = [];
+    terms.forEach(function (t) {
+      var nt = norm(t).trim();
+      if (nt.length > 1 && cleanTerms.indexOf(nt) === -1) cleanTerms.push(nt);
+    });
+    if (!cleanTerms.length) return null;
+    cleanTerms.sort(function (a, b) { return b.length - a.length; });
+
+    var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var p = node.parentNode;
+        if (!p || !node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        if (p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE' || p.nodeName === 'MARK') return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    var n;
+    while ((n = walker.nextNode())) { nodes.push(n); }
+
+    var firstMark = null;
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      var normText = norm(text);
+      var ranges = [];
+      cleanTerms.forEach(function (term) {
+        var from = 0;
+        while (true) {
+          var idx = normText.indexOf(term, from);
+          if (idx === -1) break;
+          ranges.push([idx, idx + term.length]);
+          from = idx + term.length;
+        }
+      });
+      if (!ranges.length) return;
+      ranges.sort(function (a, b) { return a[0] - b[0]; });
+      var merged = [];
+      ranges.forEach(function (r) {
+        var last = merged[merged.length - 1];
+        if (last && r[0] < last[1]) {
+          last[1] = Math.max(last[1], r[1]);
+        } else {
+          merged.push(r.slice());
+        }
+      });
+
+      var frag = document.createDocumentFragment();
+      var cursor = 0;
+      merged.forEach(function (r) {
+        if (r[0] > cursor) frag.appendChild(document.createTextNode(text.slice(cursor, r[0])));
+        var mark = document.createElement('mark');
+        mark.className = 'ntw-flash';
+        mark.textContent = text.slice(r[0], r[1]);
+        frag.appendChild(mark);
+        if (!firstMark) firstMark = mark;
+        cursor = r[1];
+      });
+      if (cursor < text.length) frag.appendChild(document.createTextNode(text.slice(cursor)));
+      node.parentNode.replaceChild(frag, node);
+    });
+
+    if (firstMark) {
+      setTimeout(clearFlashHighlights, 4200);
+    }
+    return firstMark;
+  }
+
+  function goToAnchor(anchor, opts) {
+    opts = opts || {};
+    var secId = (anchor && sectionIdForAnchor(anchor)) || defaultSectionId;
+    secId = showSectionById(secId);
+    markCurrentNav(secId, anchor);
+    if (opts.updateHash !== false) {
+      if (anchor) {
+        history.replaceState(null, '', '#' + anchor);
+      } else {
+        history.replaceState(null, '', location.pathname);
+      }
+    }
+    if (opts.scroll !== false) {
+      requestAnimationFrame(function () {
+        var sectionEl = document.getElementById(secId);
+        var firstMark = null;
+        if (opts.highlight && opts.highlight.length && sectionEl) {
+          firstMark = highlightTerms(sectionEl, opts.highlight);
+        } else {
+          clearFlashHighlights();
+        }
+        if (firstMark) {
+          firstMark.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          return;
+        }
+        var target = anchor ? document.getElementById(anchor) : null;
+        if (target && 'docsec-' + anchor !== secId) {
+          target.scrollIntoView({ block: 'start' });
+        } else {
+          window.scrollTo(0, 0);
+        }
+      });
+    }
+    document.body.classList.remove('nav-open');
+  }
+
+  // Exposed so assets/search.js can jump to a result without a full page reload
+  // when the result points at the page already open.
+  window.ntwGoToAnchor = goToAnchor;
+  window.ntwCurrentDocSections = sections.map(function (s) { return s.id; });
+
+  // ---------- "Întoarce-te unde ai rămas": undo a cross-reference detour ----------
+  // Clicking a cross-reference (in the ruleset's own text, or the auto-linked
+  // "Secțiunea N" mentions) is a quick detour, not a deliberate "take me
+  // there" like the sidebar or search — so it leaves a breadcrumb: a floating
+  // button that jumps back to the exact anchor *and* scroll position you left,
+  // even if the detour crossed into the other document.
+  var returnStack = [];
+  var returnLink = document.getElementById('returnLink');
+
+  function updateReturnLink() {
+    if (!returnLink) return;
+    var hasCrossDoc = false;
+    try { hasCrossDoc = !!sessionStorage.getItem('ntw-return'); } catch (e) {}
+    returnLink.classList.toggle('visible', returnStack.length > 0 || hasCrossDoc);
+  }
+
+  function clearReturnTrail() {
+    returnStack = [];
+    try { sessionStorage.removeItem('ntw-return'); } catch (e) {}
+    updateReturnLink();
+  }
+  window.ntwClearReturnTrail = clearReturnTrail;
+
+  function pushReturnPoint() {
+    var rawAnchor = (location.hash || '').replace(/^#/, '');
+    var anchor = rawAnchor;
+    try { anchor = decodeURIComponent(rawAnchor); } catch (e) {}
+    returnStack.push({ anchor: anchor, scrollY: window.scrollY });
+    if (returnStack.length > 25) returnStack.shift();
+    updateReturnLink();
+  }
+
+  if (returnLink) {
+    returnLink.addEventListener('click', function () {
+      if (returnStack.length) {
+        var entry = returnStack.pop();
+        goToAnchor(entry.anchor || null, { scroll: false });
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { window.scrollTo(0, entry.scrollY); });
+        });
+        updateReturnLink();
+        return;
+      }
+      var raw = null;
+      try { raw = sessionStorage.getItem('ntw-return'); } catch (e) {}
+      if (!raw) return;
+      try {
+        var crossEntry = JSON.parse(raw);
+        sessionStorage.removeItem('ntw-return');
+        sessionStorage.setItem('ntw-restore-scroll', JSON.stringify({
+          anchor: crossEntry.anchor, scrollY: crossEntry.scrollY
+        }));
+        location.href = crossEntry.page + (crossEntry.anchor ? '#' + crossEntry.anchor : '');
+      } catch (e) {}
+    });
+  }
+  updateReturnLink();
+
+  document.querySelectorAll('.sidebar .nav-section[href^="#"], .sidebar .nav-sub[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      clearReturnTrail();
+      goToAnchor(a.getAttribute('href').slice(1));
+    });
+  });
+
+  // Cross-reference links written into the ruleset's own text (the auto-linked
+  // "Secțiunea 8.2" mentions, the quickstart steps' links, etc.) point at an
+  // in-page anchor too, so they need the same single-section-view handling as
+  // the sidebar — otherwise the browser would try to jump straight to an
+  // element sitting in a currently-hidden .doc-section and nothing would move.
+  // Every such click (other than the hero's "Începe aici" button, which is
+  // a deliberate top-level jump like the sidebar) is also a detour worth being
+  // able to undo, so it is pushed onto the return trail above.
+  document.querySelector('.content').addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var isDetour = !a.closest('.start-link');
+    if (href.charAt(0) === '#') {
+      var anchor = href.slice(1);
+      if (!anchor) return;
+      e.preventDefault();
+      if (isDetour) pushReturnPoint();
+      goToAnchor(anchor);
+      return;
+    }
+    if (isDetour && a.classList.contains('xref-link') && href.indexOf('#') !== -1) {
+      try {
+        sessionStorage.setItem('ntw-return', JSON.stringify({
+          page: location.pathname.split('/').pop() || 'index.html',
+          anchor: (location.hash || '').replace(/^#/, ''),
+          scrollY: window.scrollY
+        }));
+      } catch (err) {}
+    }
+  });
+
+  var brand = document.getElementById('sidebarBrand');
+  if (brand) {
+    brand.addEventListener('click', function (e) {
+      if (e.target.closest('.nav-close') || e.target.closest('.brand-actions')) return;
+      clearReturnTrail();
+      goToAnchor(null);
+    });
+  }
+
+  // ---------- Zi / noapte ----------
+  var themeToggle = document.getElementById('themeToggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var next = isDark ? 'light' : 'dark';
+      if (next === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      try { localStorage.setItem('ntw-theme', next); } catch (err) {}
+    });
+  }
+
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    toTop.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo(0, 0);
+    });
+  }
+
+  if (sections.length) {
+    var rawInitial = (location.hash || '').replace(/^#/, '');
+    var initial = rawInitial;
+    try { initial = decodeURIComponent(rawInitial); } catch (e) {}
+    var storedHighlight = null;
+    try {
+      var rawHighlight = sessionStorage.getItem('ntw-highlight');
+      if (rawHighlight) {
+        sessionStorage.removeItem('ntw-highlight');
+        storedHighlight = JSON.parse(rawHighlight);
+      }
+    } catch (e) {}
+    goToAnchor(initial || null, { updateHash: false, scroll: !!storedHighlight, highlight: storedHighlight });
+
+    // Landed here by pressing the "Întoarce-te unde ai rămas" button from the
+    // other document: the exact scroll position is waiting in sessionStorage,
+    // one-time use, consumed as soon as it's read.
+    var restoreScroll = null;
+    try {
+      var rawRestore = sessionStorage.getItem('ntw-restore-scroll');
+      if (rawRestore) {
+        sessionStorage.removeItem('ntw-restore-scroll');
+        restoreScroll = JSON.parse(rawRestore);
+      }
+    } catch (e) {}
+    if (restoreScroll) {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { window.scrollTo(0, restoreScroll.scrollY || 0); });
+      });
+    }
+  }
+
+  // ---------- Sidebar: drag to resize ----------
+  var sidebarEl = document.getElementById('sidebar');
+  var resizer = document.getElementById('sidebarResizer');
+  if (sidebarEl && resizer) {
+    var MIN_W = 200, MAX_W = 520;
+    var dragging = false;
+
+    function applyWidth(px) {
+      px = Math.max(MIN_W, Math.min(MAX_W, px));
+      sidebarEl.style.width = px + 'px';
+    }
+
+    try {
+      var savedWidth = parseInt(localStorage.getItem('ntw-sidebar-width'), 10);
+      if (savedWidth) { applyWidth(savedWidth); }
+    } catch (e) {}
+
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      document.body.classList.remove('sidebar-resizing');
+      try { localStorage.setItem('ntw-sidebar-width', Math.round(sidebarEl.getBoundingClientRect().width)); } catch (e) {}
+    }
+
+    // Pointer Events cover mouse, touch and pen with one code path, and
+    // setPointerCapture keeps the drag going even if the pointer briefly
+    // leaves the thin handle or moves fast - plain mousemove on window can
+    // lose track of the drag in exactly that case.
+    if (window.PointerEvent) {
+      resizer.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        dragging = true;
+        document.body.classList.add('sidebar-resizing');
+        try { resizer.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      resizer.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        applyWidth(e.clientX);
+      });
+      resizer.addEventListener('pointerup', endDrag);
+      resizer.addEventListener('pointercancel', endDrag);
+      resizer.addEventListener('lostpointercapture', endDrag);
+    } else {
+      // Fallback for older browsers without Pointer Events.
+      resizer.addEventListener('mousedown', function (e) {
+        e.preventDefault();
+        dragging = true;
+        document.body.classList.add('sidebar-resizing');
+      });
+      window.addEventListener('mousemove', function (e) { if (dragging) applyWidth(e.clientX); });
+      window.addEventListener('mouseup', endDrag);
+
+      resizer.addEventListener('touchstart', function (e) {
+        dragging = true;
+        document.body.classList.add('sidebar-resizing');
+      }, { passive: true });
+      window.addEventListener('touchmove', function (e) {
+        if (!dragging || !e.touches[0]) return;
+        applyWidth(e.touches[0].clientX);
+      }, { passive: true });
+      window.addEventListener('touchend', endDrag);
+    }
+
+    resizer.addEventListener('dblclick', function () {
+      sidebarEl.style.width = '';
+      try { localStorage.removeItem('ntw-sidebar-width'); } catch (e) {}
+    });
+  }
+
+  // ---------- Sidebar: collapse / expand ----------
+  var collapseBtn = document.getElementById('sidebarCollapseBtn');
+  var expandTab = document.getElementById('sidebarExpandTab');
+  function setSidebarCollapsed(collapsed) {
+    document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+    try { localStorage.setItem('ntw-sidebar-collapsed', collapsed ? '1' : '0'); } catch (e) {}
+  }
+  if (collapseBtn) {
+    collapseBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setSidebarCollapsed(true);
+    });
+  }
+  if (expandTab) {
+    expandTab.addEventListener('click', function () { setSidebarCollapsed(false); });
+  }
+
+  // ---------- Întreabă regulamentul (căutare locală, offline) ----------
+  var assistantToggle = document.getElementById('assistantToggle');
+  var assistantPanel = document.getElementById('assistantPanel');
+  var assistantClose = document.getElementById('assistantClose');
+  var assistantForm = document.getElementById('assistantForm');
+  var assistantInput = document.getElementById('assistantInput');
+  var assistantMessages = document.getElementById('assistantMessages');
+  var assistantHint = document.getElementById('assistantHint');
+  var assistantTeaser = document.getElementById('assistantTeaser');
+  var assistantTeaserClose = document.getElementById('assistantTeaserClose');
+  var assistantPageName = location.pathname.split('/').pop() || 'index.html';
+
+  function openAssistant() {
+    if (!assistantPanel) return;
+    assistantPanel.classList.add('open');
+    hideTeaser();
+    if (assistantInput) assistantInput.focus();
+  }
+  function closeAssistant() {
+    if (assistantPanel) assistantPanel.classList.remove('open');
+  }
+  if (assistantToggle) {
+    assistantToggle.addEventListener('click', function () {
+      if (assistantPanel && assistantPanel.classList.contains('open')) { closeAssistant(); } else { openAssistant(); }
+    });
+  }
+  if (assistantClose) { assistantClose.addEventListener('click', closeAssistant); }
+
+  // One-time teaser bubble pointing at the assistant button.
+  function hideTeaser() {
+    if (assistantTeaser) assistantTeaser.classList.remove('visible');
+    try { localStorage.setItem('ntw-assistant-teaser-seen', '1'); } catch (e) {}
+  }
+  if (assistantTeaser) {
+    var teaserSeen = false;
+    try { teaserSeen = localStorage.getItem('ntw-assistant-teaser-seen') === '1'; } catch (e) {}
+    if (!teaserSeen) {
+      setTimeout(function () { assistantTeaser.classList.add('visible'); }, 1200);
+      setTimeout(hideTeaser, 11000);
+    }
+  }
+  if (assistantTeaserClose) {
+    assistantTeaserClose.addEventListener('click', function (e) { e.stopPropagation(); hideTeaser(); });
+  }
+
+  function scrollMessagesToEnd() {
+    if (assistantMessages) assistantMessages.scrollTop = assistantMessages.scrollHeight;
+  }
+
+  function addNote(text) {
+    if (!assistantMessages) return;
+    var el = document.createElement('div');
+    el.className = 'assistant-msg assistant-msg-assistant';
+    el.textContent = text;
+    assistantMessages.appendChild(el);
+    scrollMessagesToEnd();
+  }
+
+  function addResultCards(results) {
+    if (!assistantMessages) return;
+    if (!results.length) {
+      addNote('N-am găsit nimic legat de asta în regulament. Încearcă alte cuvinte, sau întreabă pe Discord, printr-un tichet.');
+      return;
+    }
+    results.forEach(function (r) {
+      var card = document.createElement('a');
+      card.className = 'assistant-card';
+      card.href = r.href;
+      card.setAttribute('data-page', r.page);
+      card.setAttribute('data-anchor', r.anchor);
+      card.setAttribute('data-tokens', JSON.stringify(r.tokens || []));
+      var html = '';
+      if (r.docLabel) { html += '<span class="search-doc-tag">' + r.docLabel + '</span>'; }
+      html += '<div class="assistant-card-title">' + r.titleHtml + '</div>';
+      html += '<div class="assistant-card-snippet">' + r.snippetHtml + '</div>';
+      card.innerHTML = html;
+      assistantMessages.appendChild(card);
+    });
+    scrollMessagesToEnd();
+  }
+
+  if (assistantMessages) {
+    assistantMessages.addEventListener('click', function (ev) {
+      var link = ev.target.closest('.assistant-card');
+      if (!link) return;
+      var page = link.getAttribute('data-page');
+      var anchor = link.getAttribute('data-anchor');
+      var tokens = [];
+      try { tokens = JSON.parse(link.getAttribute('data-tokens') || '[]'); } catch (e) {}
+      if (typeof window.ntwClearReturnTrail === 'function') { window.ntwClearReturnTrail(); }
+      if (page === assistantPageName && typeof window.ntwGoToAnchor === 'function') {
+        ev.preventDefault();
+        window.ntwGoToAnchor(anchor, { highlight: tokens });
+        closeAssistant();
+      } else if (typeof window.ntwStoreHighlightForNextLoad === 'function') {
+        window.ntwStoreHighlightForNextLoad(tokens);
+      }
+    });
+  }
+
+  if (assistantForm) {
+    assistantForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = (assistantInput && assistantInput.value || '').trim();
+      if (!q || typeof window.ntwAnswerSearch !== 'function') return;
+      assistantInput.value = '';
+      if (assistantHint) assistantHint.style.display = 'none';
+      var userEl = document.createElement('div');
+      userEl.className = 'assistant-msg assistant-msg-user';
+      userEl.textContent = q;
+      assistantMessages.appendChild(userEl);
+      scrollMessagesToEnd();
+      window.ntwAnswerSearch(q, assistantPageName).then(addResultCards);
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

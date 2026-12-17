@@ -1,4 +1,16 @@
 (function () {
+  // Human label shown in a search/assistant result when it points at a
+  // different document than the one you're currently reading. Add an entry
+  // here whenever a new page/doc is added to the site.
+  var DOC_LABELS = {
+    regulament: "Regulament",
+    rpeco: "Roleplay &amp; Economie",
+    noutati: "Noutăți"
+  };
+  function docLabelFor(e, currentPage) {
+    return e.page === currentPage ? "" : (DOC_LABELS[e.doc] || "");
+  }
+
   var DIACRITICS = { "ă": "a", "â": "a", "î": "i", "ș": "s", "ş": "s", "ț": "t", "ţ": "t" };
 
   function norm(s) {
@@ -128,7 +140,7 @@
     return loadIndex().then(function () {
       return answerSearch(query).map(function (r) {
         var e = r.entry;
-        var docLabel = e.page === currentPage ? "" : (e.doc === "regulament" ? "Regulament" : "Roleplay &amp; Economie");
+        var docLabel = docLabelFor(e, currentPage);
         return {
           titleHtml: escapeHtml(sanitizeDisplay(e.title)),
           snippetHtml: sanitizeDisplay(buildSnippet(e, r.tokens)),
@@ -177,7 +189,7 @@
     }
     var html = results.map(function (r) {
       var e = r.entry;
-      var docLabel = e.page === currentPage ? "" : (e.doc === "regulament" ? "Regulament" : "Roleplay &amp; Economie");
+      var docLabel = docLabelFor(e, currentPage);
       var titleHtml = escapeHtml(e.title);
       if (r.titleIdx !== -1) {
         titleHtml = snippetAround(e.title, r.titleIdx, r.qlen, 60);
