@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('ntw-theme');
+    var wantsDark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (wantsDark) { document.documentElement.setAttribute('data-theme', 'dark'); }
+  } catch (e) {}
+  try {
+    if (localStorage.getItem('ntw-sidebar-collapsed') === '1') {
+      document.documentElement.classList.add('sidebar-collapsed');
+    }
+  } catch (e) {}
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roleplay și Economie — The New World</title>
+<meta name="description" content="Regulamentul de Roleplay și Economie al serverului The New World: reguli de interpretare, ceremonii, succesiune, aur, vistierie și comerț.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <button class="nav-toggle" aria-label="Deschide meniul" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+  <img src="assets/logo.png" alt="Emblema The New World">
+  <span class="name">Roleplay și Economie</span>
+</div>
+
+<div class="shell">
+  <button class="nav-overlay" aria-label="Închide meniul" onclick="document.body.classList.remove('nav-open')"></button>
+  <button class="sidebar-expand-tab" id="sidebarExpandTab" type="button" aria-label="Deschide meniul" title="Deschide meniul">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+  <nav class="sidebar" id="sidebar">
+   <div class="sidebar-resizer" id="sidebarResizer" title="Trage pentru a redimensiona"></div>
+   <div class="sidebar-header">
+    <div class="sidebar-brand" id="sidebarBrand">
+      <img src="assets/logo.png" alt="Emblema The New World">
+      <div class="sidebar-brand-text">
+        <span class="kicker">476 &mdash; 1550 d.Hr.</span>
+        <span class="name">The New World</span>
+      </div>
+      <div class="brand-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Comută tema zi / noapte" title="Zi / Noapte">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5a1 1 0 0 1-1-1V2a1 1 0 1 1 2 0v1.5a1 1 0 0 1-1 1Zm0 15a1 1 0 0 1 1 1V22a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1ZM4.5 12a1 1 0 0 1-1 1H2a1 1 0 1 1 0-2h1.5a1 1 0 0 1 1 1Zm18 0a1 1 0 0 1-1 1h-1.5a1 1 0 1 1 0-2H21a1 1 0 0 1 1 1ZM6.34 6.34a1 1 0 0 1-1.41 0L3.87 5.29a1 1 0 0 1 1.42-1.42l1.05 1.06a1 1 0 0 1 0 1.41Zm12.73 12.73a1 1 0 0 1-1.41 0l-1.05-1.05a1 1 0 0 1 1.41-1.41l1.05 1.05a1 1 0 0 1 0 1.41ZM6.34 17.66a1 1 0 0 1 0 1.41l-1.05 1.05a1 1 0 0 1-1.42-1.41l1.05-1.05a1 1 0 0 1 1.42 0ZM19.07 4.93a1 1 0 0 1 0 1.41l-1.05 1.05a1 1 0 1 1-1.41-1.41l1.05-1.05a1 1 0 0 1 1.41 0ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.742 13.045a8.088 8.088 0 0 1-2.077.273c-4.464 0-8.08-3.616-8.08-8.08 0-1.03.194-2.015.547-2.922a.75.75 0 0 0-.89-1.003C6.2 2.68 3 6.85 3 11.767 3 17.414 7.586 22 13.233 22c4.917 0 9.086-3.2 10.455-7.643a.75.75 0 0 0-.946-.312.75.75 0 0 0 0 1Z"/></svg>
+        </button>
+        <a class="discord-link" href="https://discord.gg/R8yrD8dvjA" target="_blank" rel="noopener noreferrer" aria-label="Alătură-te pe Discord" title="Discord">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.07.07 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.6 12.6 0 0 0-.618-1.25.07.07 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.319 13.58.099 18.058a.08.08 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.08.08 0 0 0 .084-.028 14.2 14.2 0 0 0 1.226-1.994.07.07 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.07.07 0 0 1-.008-.117c.126-.094.252-.192.372-.291a.07.07 0 0 1 .078-.01c3.927 1.793 8.18 1.793 12.061 0a.07.07 0 0 1 .079.009c.12.1.246.198.373.292a.07.07 0 0 1-.006.117 12.3 12.3 0 0 1-1.873.891.07.07 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.08.08 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.08.08 0 0 0 .031-.055c.5-5.177-.838-9.674-3.548-13.66a.06.06 0 0 0-.031-.03ZM8.02 15.33c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.419 0 1.333-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.419 0 1.333-.946 2.419-2.157 2.419Z"/></svg>
+        </a>
+        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" type="button" aria-label="Restrânge meniul" title="Restrânge meniul">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+      <button class="nav-close" aria-label="Închide meniul" onclick="document.body.classList.remove('nav-open')">&#10005;</button>
+    </div>
+
+    <div class="search-box">
+      <input type="search" id="siteSearch" class="search-input" placeholder="Caută în regulament..." autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+
+    <div class="nav-group doc-switch-mobile">
+      <a href="index.html" class="nav-section ">Regulamentul principal</a>
+      <a href="roleplay-economie.html" class="nav-section active">Roleplay &amp; Economie</a>
+    </div>
+   </div>
+   <div class="sidebar-scroll">
+<div class="nav-group"><div class="nav-group-title">Introducere</div><ul class="nav-sublist"><li><a href="#despre-acest-document" class="nav-sub">Despre acest document</a></li></ul></div>
+<div class="nav-group"><a href="#partea-i-roleplay" class="nav-section">PARTEA I — ROLEPLAY</a></div>
+<div class="nav-group"><a href="#secțiunea-a-reguli-generale-de-interpretare" class="nav-section">Secțiunea A — Reguli generale de interpretare</a><ul class="nav-sublist"><li><a href="#a.1-definiții" class="nav-sub">A.1 — Definiții</a></li>
+<li><a href="#a.2-comunicare-în-joc-ic-și-în-afara-ei-ooc" class="nav-sub">A.2 — Comunicare în joc (IC) și în afara ei (OOC)</a></li>
+<li><a href="#a.3-limbaj-și-comportament-în-personaj" class="nav-sub">A.3 — Limbaj și comportament în personaj</a></li>
+<li><a href="#a.4-moartea-personajului-și-regula-vieții-noi-nlr" class="nav-sub">A.4 — Moartea personajului și regula vieții noi (NLR)</a></li>
+<li><a href="#a.5-combat-roleplay" class="nav-sub">A.5 — Combat roleplay</a></li>
+<li><a href="#a.6-răpirea" class="nav-sub">A.6 — Răpirea</a></li></ul></div>
+<div class="nav-group"><a href="#secțiunea-b-titluri-protocol-și-succesiune" class="nav-section">Secțiunea B — Titluri, protocol și succesiune</a><ul class="nav-sublist"><li><a href="#b.1-forme-de-adresare" class="nav-sub">B.1 — Forme de adresare</a></li>
+<li><a href="#b.2-ceremonii-de-învestitură" class="nav-sub">B.2 — Ceremonii de învestitură</a></li>
+<li><a href="#b.3-succesiune" class="nav-sub">B.3 — Succesiune</a></li>
+<li><a href="#b.4-pierderea-titlului" class="nav-sub">B.4 — Pierderea titlului</a></li></ul></div>
+<div class="nav-group"><a href="#secțiunea-c-conflicte-și-dispute-de-roleplay" class="nav-section">Secțiunea C — Conflicte și dispute de roleplay</a><ul class="nav-sublist"><li><a href="#c.1-diferența-dintre-conflict-ic-și-conflict-real" class="nav-sub">C.1 — Diferența dintre conflict IC și conflict real</a></li>
+<li><a href="#c.2-procesul-de-mediere" class="nav-sub">C.2 — Procesul de mediere</a></li>
+<li><a href="#c.3-refuzul-rezultatului-unui-conflict-failrp-de-rezultat" class="nav-sub">C.3 — Refuzul rezultatului unui conflict (FailRP de rezultat)</a></li>
+<li><a href="#c.4-legătura-cu-conflictele-mari-raid-asediu-război" class="nav-sub">C.4 — Legătura cu conflictele mari (raid, asediu, război)</a></li></ul></div>
+<div class="nav-group"><a href="#secțiunea-d-evenimente-și-rolul-staff-ului" class="nav-section">Secțiunea D — Evenimente și rolul staff-ului</a><ul class="nav-sublist"><li><a href="#d.1-tipuri-de-evenimente-de-roleplay" class="nav-sub">D.1 — Tipuri de evenimente de roleplay</a></li>
+<li><a href="#d.2-rolul-staff-ului-ca-moderator-sau-npc" class="nav-sub">D.2 — Rolul staff-ului ca moderator sau NPC</a></li>
+<li><a href="#d.3-participare-și-recompense" class="nav-sub">D.3 — Participare și recompense</a></li></ul></div>
+<div class="nav-group"><a href="#partea-ii-economie" class="nav-section">PARTEA II — ECONOMIE</a></div>
+<div class="nav-group"><a href="#secțiunea-e-moneda-și-resursele" class="nav-section">Secțiunea E — Moneda și resursele</a><ul class="nav-sublist"><li><a href="#e.1-unitatea-de-bază-și-unitățile-mici" class="nav-sub">E.1 — Unitatea de bază și unitățile mici</a></li>
+<li><a href="#e.2-metalele-ceremoniale-ca-rezervă-de-valoare" class="nav-sub">E.2 — Metalele ceremoniale ca rezervă de valoare</a></li></ul></div>
+<div class="nav-group"><a href="#secțiunea-f-comerț-și-piață" class="nav-section">Secțiunea F — Comerț și piață</a><ul class="nav-sublist"><li><a href="#f.1-troc-liber" class="nav-sub">F.1 — Troc liber</a></li>
+<li><a href="#f.2-piețe-oficiale" class="nav-sub">F.2 — Piețe oficiale</a></li>
+<li><a href="#f.3-comerț-între-națiuni-și-taxe-vamale" class="nav-sub">F.3 — Comerț între națiuni și taxe vamale</a></li>
+<li><a href="#f.4-târgurile-de-eveniment" class="nav-sub">F.4 — Târgurile de eveniment</a></li></ul></div>
+<div class="nav-group"><a href="#secțiunea-g-taxe-vistierii-și-administrare-financiară" class="nav-section">Secțiunea G — Taxe, vistierii și administrare financiară</a><ul class="nav-sublist"><li><a href="#g.1-taxa-de-întreținere-transparență" class="nav-sub">G.1 — Taxa de întreținere: transparență</a></li>
+<li><a href="#g.1b-taxele-fixe-de-înființare" class="nav-sub">G.1b — Taxele fixe de înființare</a></li>
+<li><a href="#g.2-trezorierii" class="nav-sub">G.2 — Trezorierii</a></li>
+<li><a href="#g.3-vistieria-națiunii-flux-și-audit" class="nav-sub">G.3 — Vistieria națiunii: flux și audit</a></li>
+<li><a href="#g.4-rezerva-regatului-folosire-și-transparență" class="nav-sub">G.4 — Rezerva Regatului: folosire și transparență</a></li></ul></div>
+<div class="nav-group"><a href="#secțiunea-h-salarii-și-compensații-de-roleplay" class="nav-section">Secțiunea H — Salarii și compensații de roleplay</a><ul class="nav-sublist"><li><a href="#h.1-soldă-pentru-recruiți-și-armată" class="nav-sub">H.1 — Soldă pentru recruiți și armată</a></li>
+<li><a href="#h.2-compensarea-funcțiilor-administrative" class="nav-sub">H.2 — Compensarea funcțiilor administrative</a></li>
+<li><a href="#h.3-fără-plată-în-bani-reali" class="nav-sub">H.3 — Fără plată în bani reali</a></li></ul></div>
+<div class="nav-group"><a href="#secțiunea-i-faliment-datorii-și-fraudă-economică" class="nav-section">Secțiunea I — Faliment, datorii și fraudă economică</a><ul class="nav-sublist"><li><a href="#i.1-faliment-recapitulare-și-completare" class="nav-sub">I.1 — Faliment (recapitulare și completare)</a></li>
+<li><a href="#i.2-fraudă-economică" class="nav-sub">I.2 — Fraudă economică</a></li>
+<li><a href="#i.3-sancțiuni-economice" class="nav-sub">I.3 — Sancțiuni economice</a></li></ul></div>
+<div class="nav-group"><a href="#secțiunea-j-ce-rămâne-neschimbat" class="nav-section">Secțiunea J — Ce rămâne neschimbat</a></div>
+   </div>
+  </nav>
+
+  <main class="main" onclick="document.body.classList.remove('nav-open')">
+    <div class="content">
+      <div class="hero">
+        
+<div class="cover-kicker">
+COMPLETARE LA REGULAMENTUL PRINCIPAL
+</div>
+<p><img alt="Emblema The New World" class="cover-logo" src="assets/logo.png"/></p>
+<h1 class="title" id="roleplay-și-economie">ROLEPLAY ȘI ECONOMIE</h1>
+<h3 class="subtitle" id="the-new-world-regulament-de-completare">The New World — Regulament de completare</h3>
+<p><em>Interpretare în personaj, titluri și protocol, dispute de roleplay, evenimente — și regulamentul economic promis la Secțiunea 6</em></p>
+<div class="versiune">
+<p>Ediție întâi — Decembrie 2026</p>
+</div>
+
+        <div class="hero-actions">
+          
+          <p class="pdf-link"><a href="Roleplay si Economie - The New World.pdf" download>&#11015; Descarcă PDF-ul acestui document</a></p>
+        </div>
+      </div>
+      <div class="doc-section" id="docsec-intro"><h2 id="despre-acest-document">Despre acest document</h2><p>Acest regulament <strong>completează</strong> Regulamentul principal al The New World — nu îl înlocuiește și nu îl contrazice. Sistemul de sancțiuni T1–T4, glosarul de termeni și procesul de contestații din regulamentul principal se aplică identic aici; nu sunt repetate în întregime.</p><p>Documentul are două părți:</p><ul>
+<li><strong>Partea I — Roleplay</strong>, care detaliază cum te joci „în personaj” pe un server tematic medieval: ce înseamnă IC și OOC, cum funcționează titlurile și protocolul de curte, cum se rezolvă disputele de roleplay și cum organizează staff-ul evenimentele.</li>
+<li><strong>Partea II — Economie</strong>, regulamentul economic anunțat la <strong><a class="xref-link" href="index.html#ce-rămâne-neschimbat">Secțiunea 6.7</a></strong> din regulamentul principal: comerț liber, piețe, salarii de roleplay și reguli clare de administrare a vistieriilor — peste sistemul minimal de taxă de întreținere deja existent.</li>
+</ul><p>Nimic din acest document nu anulează Secțiunile 6, 13 sau 14 ale regulamentului principal; le detaliază și le pune în practică. Acolo unde apare o contradicție aparentă, regulamentul principal are prioritate, iar staff-ul decide interpretarea.</p></div>
+<div class="doc-section" id="docsec-partea-i-roleplay"><h1 id="partea-i-roleplay">PARTEA I — ROLEPLAY</h1><p>Partea aceasta detaliază cum se joacă „în personaj” pe The New World: interpretare generală, titluri și protocol, dispute de roleplay și rolul staff-ului la evenimente. Nu schimbă nicio regulă de luptă, teritoriu sau sancțiuni din regulamentul principal — doar arată cum se îmbracă în poveste.</p></div>
+<div class="doc-section" id="docsec-secțiunea-a-reguli-generale-de-interpretare"><h1 id="secțiunea-a-reguli-generale-de-interpretare">Secțiunea A — Reguli generale de interpretare</h1><p><strong>Pe scurt:</strong> joci un personaj din Evul Mediu (476–1550 d.Hr.), nu pe tine însuți cu o sabie. Ce știi ca jucător rămâne afară din joc dacă personajul tău n-ar putea ști; ce poate personajul tău conta pe îndemânare și decizii în joc, nu pe echipament sau avantaje din afara lui.</p><h2 id="a.1-definiții">A.1 — Definiții</h2><ul>
+<li><strong>IC (in-character)</strong> — tot ce faci, spui sau decizi <em>ca personajul tău</em>, în interiorul lumii medievale. Este modul implicit de joc pe The New World.</li>
+<li><strong>OOC (out-of-character)</strong> — comunicare <em>despre joc</em>, între jucători reali, în afara poveștii (de exemplu „dau un minut, mă reconectez” sau „stai că am lag”). OOC-ul este tolerat punctual, nu ca mod principal de a vorbi.</li>
+<li><strong>(T2) Metagaming</strong> — folosirea, ca personaj, a unei informații pe care numai jucătorul o are (aflată pe Discord, de la un alt jucător offline, dintr-un alt personaj, sau din afara jocului), fără ca personajul tău să fi avut vreun motiv credibil s-o afle în joc. Exemplu: afli pe Discord unde se ascunde un dușman și îl ataci direct, deși personajul tău n-a aflat nimic în joc.</li>
+<li><strong>(T2) Powergaming</strong> — forțarea unei acțiuni asupra altui personaj fără să-i lași șansa de a reacționa sau fără ca acțiunea să fie realistă pentru joc (de exemplu „te leg și te duc în temniță” scris direct, fără luptă sau fără acordul celuilalt jucător). Acțiunile cu efect asupra altui personaj se joacă, nu se decretează.</li>
+<li><strong>(T2) FailRP</strong> — un comportament care rupe grav atmosfera medievală sau logica personajului, fără sens în poveste (de exemplu un Lord care vorbește despre telefoane, sau un Cavaler care fuge fără motiv de la datoria jurată).</li>
+<li><strong>(T2–T3) RDM (random deathmatch)</strong> — atacarea sau uciderea altui personaj fără niciun motiv de roleplay, context sau avertisment. Lupta are nevoie de o cauză pe care un observator o poate recunoaște (jaf, apărare, conflict declarat — vezi Secțiunile 9–12 din regulamentul principal).</li>
+<li><strong>NLR (new life rule / regula vieții noi)</strong> — după ce personajul tău moare într-un conflict, nu te întorci imediat la locul morții cu aceleași informații sau cu intenția de răzbunare directă; vezi <strong>A.4</strong>.</li>
+</ul><h2 id="a.2-comunicare-în-joc-ic-și-în-afara-ei-ooc">A.2 — Comunicare în joc (IC) și în afara ei (OOC)</h2><ul>
+<li><strong>(T1)</strong> Chatul global și cel de proximitate sunt, implicit, <strong>IC</strong>. Mesajele strict OOC se marchează clar, între paranteze duble <code>(( ca și asta ))</code> sau cu <code>//</code> la început de mesaj, ca ceilalți să le poată ignora din poveste.</li>
+<li><strong>(T1)</strong> Comunicarea OOC extinsă (planuri, organizare de clan, discuții reale) se mută pe Discord sau în chatul dedicat, nu se ține în chatul de proximitate IC.</li>
+<li>Vocea din joc urmează aceeași regulă: dacă vorbești OOC pe un canal de voce folosit și pentru roleplay, anunți explicit „ies din personaj o clipă” și revii la fel de clar.</li>
+<li><strong>(T2)</strong> Folosirea OOC a chatului pentru a obține un avantaj IC (de exemplu a cere ajutor „real” în timpul unei lupte IC, în loc să strigi după ajutor în poveste) se tratează drept powergaming.</li>
+</ul><h2 id="a.3-limbaj-și-comportament-în-personaj">A.3 — Limbaj și comportament în personaj</h2><ul>
+<li>Vorbirea și acțiunile personajului rămân plauzibile pentru perioada 476–1550 d.Hr. (vezi <a class="xref-link" href="index.html#secțiunea-3-lumea-medievală-tema-serverului">Secțiunea 3</a> din regulamentul principal) — fără referințe moderne, glume anacronice sau termeni de joc rostiți ca și cum ar exista în lume („am dus damage”, „mă respawnez”).</li>
+<li>Titlurile și formele de adresare din <strong><a class="xref-link" href="#secțiunea-b-titluri-protocol-și-succesiune">Secțiunea B</a></strong> se folosesc consecvent în roleplay-ul scris sau vorbit, mai ales la curte, în ședințe (13.7) sau la Marea Adunare.</li>
+<li>Umorul ocazional care nu strică atmosfera rămâne acceptabil (vezi tonul general de la <a class="xref-link" href="index.html#secțiunea-3-lumea-medievală-tema-serverului">Secțiunea 3</a> din regulamentul principal); exagerarea deliberată și repetată care transformă scena într-o glumă constantă e tratată drept FailRP.</li>
+</ul><h2 id="a.4-moartea-personajului-și-regula-vieții-noi-nlr">A.4 — Moartea personajului și regula vieții noi (NLR)</h2><ul>
+<li>Moartea într-un duel, raid, asediu sau război <strong>nu este moarte permanentă</strong> implicit — personajul reapare conform regulilor normale de respawn din regulamentul principal.</li>
+<li><strong>(T2)</strong> După reapariție, personajul tău <strong>nu-și amintește, în roleplay</strong>, detalii tactice aflate chiar înainte de moarte (poziții exacte, numărul inamicilor rămași) și nu se întoarce imediat, direct, la același conflict doar ca să continue lupta întreruptă — lasă să treacă un interval rezonabil (recomandat: cât durează să te reechipezi normal) înainte de a reveni în aceeași zonă.</li>
+<li><strong>Moartea permanentă (permadeath)</strong> este opțională, aleasă liber de jucător pentru propriul personaj, niciodată impusă de altcineva — nici de un alt jucător, nici de staff, în afara unui eveniment scenat la care ai fost de acord dinainte (vezi <strong><a class="xref-link" href="#secțiunea-d-evenimente-și-rolul-staff-ului">Secțiunea D</a></strong>).</li>
+<li>Conducătorii și comandanții (13.4) care mor în roleplay nu pierd automat rangul — rangul se pierde doar prin regulile de succesiune (<strong>B.3</strong>) sau de inactivitate (8.1 din regulamentul principal), nu prin simpla moarte în joc.</li>
+</ul><h2 id="a.5-combat-roleplay">A.5 — Combat roleplay</h2><ul>
+<li><strong>(T2)</strong> O luptă IC are nevoie de un context recunoscut de ceilalți: un raid, un asediu, un război declarat, o apărare personală sau un duel acceptat de ambele părți (vezi Secțiunile 5, 9–12 din regulamentul principal). Atacul fără niciun context de acest fel e RDM.</li>
+<li>Inițierea unei lupte se poate anunța scurt în roleplay („Trageți!“, „La arme!”) înainte de prima lovitură, mai ales în conflicte de grup — ajută ambele tabere să știe că lupta a început oficial.</li>
+<li><strong>(T2)</strong> Retragerea unui personaj din luptă prin deconectare intenționată, pentru a evita o înfrângere sau o capturare, se tratează la fel ca în regulamentul principal (<a class="xref-link" href="index.html#secțiunea-9-protecția-jucătorilor-și-a-lumii">Secțiunea 9</a>).</li>
+<li>Negocierile, predarea sau capturarea unui personaj în timpul luptei se joacă prin acțiuni și acordul ambelor părți, nu se forțează prin text (vezi powergaming, <strong>A.1</strong>).</li>
+</ul><h2 id="a.6-răpirea">A.6 — Răpirea</h2><ul>
+<li>Răpirea unui personaj este un scenariu de roleplay acceptat, dacă are un context recunoscut (vezi <strong>A.5</strong>) — nu se declanșează la întâmplare, fără niciun motiv jucat în poveste.</li>
+<li><strong>CK-ul (character kill — moarte permanentă) la o răpire este posibil doar într-o răpire organizată și aprobată dinainte de staff ca eveniment</strong> (vezi <strong><a class="xref-link" href="#secțiunea-d-evenimente-și-rolul-staff-ului">Secțiunea D</a></strong>), cu reguli stabilite și comunicate participanților înainte de start. O răpire spontană, între jucători, fără aprobare de staff, <strong>nu poate duce niciodată la CK</strong>, indiferent de câți răpitori sunt implicați.</li>
+<li>În cadrul unui astfel de eveniment aprobat, <strong>dacă victima este prinsă/înconjurată de mai mult de 3 răpitori</strong>, situația poate justifica propunerea unui CK — dar, la fel ca la orice permadeath (<strong>A.4</strong>), <strong>rămâne mereu opțiunea victimei, nu o obligație</strong>. Numărul de peste 3 răpitori arată doar că situația e suficient de gravă ca să justifice propunerea, nu că CK-ul se aplică automat sau fără acordul ei.</li>
+<li><strong>(T2)</strong> Niciun jucător nu poate forța sau decreta singur CK-ul altui personaj, nici măcar într-un eveniment aprobat, indiferent de câți „răpitori” sunt implicați — asta ar fi powergaming (<strong>A.1</strong>). Rezultatul se joacă și se decide împreună cu victima, nu i se impune prin text.</li>
+<li>Dacă victima refuză CK-ul (sau răpirea nu e un eveniment aprobat de staff), răpirea continuă ca roleplay obișnuit (captivitate temporară, negociere, răscumpărare, eliberare) — exact ca orice altă capturare de la <strong>A.5</strong> — fără nicio penalizare pentru refuz.</li>
+</ul></div>
+<div class="doc-section" id="docsec-secțiunea-b-titluri-protocol-și-succesiune"><h1 id="secțiunea-b-titluri-protocol-și-succesiune">Secțiunea B — Titluri, protocol și succesiune</h1><p><strong>Pe scurt:</strong> regulamentul principal (13.3–13.5) stabilește titlurile și rangurile. Secțiunea asta spune cum se folosesc în roleplay — cum te adresezi cuiva, cum se organizează o ceremonie și ce se întâmplă când un conducător moare, abdică sau trădează.</p><h2 id="b.1-forme-de-adresare">B.1 — Forme de adresare</h2><table>
+<thead>
+<tr class="header">
+<th>Rang (din 13.3 / 13.4)</th>
+<th>Formă de adresare recomandată</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rege / Împărat</td>
+<td>Majestatea Sa / Măria Sa</td>
+</tr>
+<tr class="even">
+<td>Prinț</td>
+<td>Alteța Sa</td>
+</tr>
+<tr class="odd">
+<td>Duce, Conte, Senior (titlu de națiune)</td>
+<td>Excelența Sa / Domnia Sa</td>
+</tr>
+<tr class="even">
+<td>Lord (conducător de oraș)</td>
+<td>Lordul [nume] / Stăpânul [oraș]</td>
+</tr>
+<tr class="odd">
+<td>General, Căpitan</td>
+<td>Domnule General / Domnule Căpitan</td>
+</tr>
+<tr class="even">
+<td>Cavaler</td>
+<td>Sir [nume] / Cavalerul [nume]</td>
+</tr>
+<tr class="odd">
+<td>Soldat, Civil</td>
+<td>Pe numele propriu, fără titlu</td>
+</tr>
+</tbody>
+</table><ul>
+<li>Aceste forme sunt <strong>recomandate</strong>, nu impuse cuvânt cu cuvânt — fiecare națiune își poate adapta protocolul propriu de curte (titluri în altă limbă de epocă, formule locale), atât timp cât rămâne plauzibil istoric (<a class="xref-link" href="index.html#secțiunea-3-lumea-medievală-tema-serverului">Secțiunea 3</a>).</li>
+<li><strong>(T1)</strong> Folosirea deliberată a unui titlu mai mare decât cel deținut real (auto-proclamarea „Rege” sau „Împărat” fără titlul oficial confirmat — teritoriu <strong>și</strong> războaie de cucerire câștigate <strong>și</strong> confirmarea de staff, vezi <a class="xref-link" href="index.html#titlul-conducătorului-ierarhia-bazată-pe-așezare-și-pe-fapte">13.3</a>) este FailRP și se tratează ca atare.</li>
+</ul><h2 id="b.2-ceremonii-de-învestitură">B.2 — Ceremonii de învestitură</h2><ul>
+<li>Ridicarea la rangul de <strong>Cavaler</strong>, încoronarea unui conducător sau numirea unui <strong>General/Căpitan</strong> se pot organiza ca ceremonie de roleplay, de regulă la Sala Sfatului sau în fața sediului oficial al conducerii (castel, sală a tronului etc. — vezi clădirile din 13.3). Sediul aparține orașului/națiunii, nu personal conducătorului aflat în funcție.</li>
+<li>Staff-ul poate fi invitat să asiste sau să modereze o ceremonie importantă (încoronare, succesiune disputată), dar nu este obligatoriu pentru ceremoniile interne ale unei națiuni (promovări de rang, primiri de recruiți).</li>
+<li>Ceremoniile nu au niciun efect mecanic automat — rangul sau titlul devine valid din momentul deciziei conducătorului (13.4), al calculului de așezare (13.3, pentru Senior/Conte/Duce) sau al confirmării de staff (13.3, pentru Rege/Împărat), nu din momentul ceremoniei; ceremonia rămâne roleplay, nu un pas administrativ obligatoriu.</li>
+</ul><h2 id="b.3-succesiune">B.3 — Succesiune</h2><ul>
+<li>Fiecare conducător de națiune (vezi <a class="xref-link" href="index.html#reguli-generale-1">13.1</a>, 13.4) ar trebui să aibă desemnat, în roleplay, un succesor — de regulă Prințul, dacă există, sau un General/Căpitan ales explicit.</li>
+<li><strong>Dacă un conducător moare, abdică sau devine inactiv</strong> (vezi <a class="xref-link" href="index.html#revendicarea-terenului">8.1</a> din regulamentul principal pentru regula de inactivitate), succesiunea se rezolvă, în ordine:
+<ol type="1">
+<li>succesorul desemnat explicit în roleplay preia conducerea;</li>
+<li>dacă nu există unul desemnat, comandanții națiunii (Prinț, apoi Generali) decid între ei, prin roleplay sau vot intern, în cel mult 7 zile;</li>
+<li>dacă nu se ajunge la o decizie sau succesiunea e disputată între mai mulți pretendenți, staff-ul poate media sau, la cerere, poate organiza o confirmare la <strong>Marea Adunare</strong> (13.7).</li>
+</ol></li>
+<li><strong>(T2)</strong> Uciderea unui conducător în afara unui conflict autorizat (raid, asediu, război — Secțiunile 9–12), doar pentru a-i forța succesiunea, este FailRP și RDM în același timp și se sancționează cumulat.</li>
+<li>Schimbarea conducătorului nu afectează nivelul de așezare al națiunii (13.3) și nici vistieria ei (<a class="xref-link" href="index.html#secțiunea-6-aur-și-taxe">Secțiunea 6</a>/G) — acestea rămân ale orașului/națiunii, nu ale persoanei.</li>
+</ul><h2 id="b.4-pierderea-titlului">B.4 — Pierderea titlului</h2><ul>
+<li>Un titlu se pierde prin: abdicare voluntară, înlocuire pentru inactivitate (8.1), înfrângere într-un război de cucerire (12.5) sau trădare dovedită față de propria națiune.</li>
+<li><strong>Trădarea</strong> (un conducător sau comandant care acționează deliberat în folosul unui dușman declarat, fără acordul națiunii) se raportează staff-ului cu dovezi, la fel ca orice altă abatere — nu se rezolvă prin „execuție” IC fără proces, pentru a evita un ciclu de răzbunări nesfârșite.</li>
+<li>Un rang militar (13.4) se poate retrage oricând de conducător, conform regulilor interne ale națiunii (13.1); nu are nevoie de aprobare staff, decât dacă implică o abatere raportabilă (de exemplu abuz de rang).</li>
+</ul></div>
+<div class="doc-section" id="docsec-secțiunea-c-conflicte-și-dispute-de-roleplay"><h1 id="secțiunea-c-conflicte-și-dispute-de-roleplay">Secțiunea C — Conflicte și dispute de roleplay</h1><p><strong>Pe scurt:</strong> o ceartă IC rămâne IC și se joacă până la capăt, în poveste. O problemă reală între jucători (trișat, hărțuire, FailRP repetat) se raportează staff-ului, cu dovezi, ca orice altă abatere.</p><h2 id="c.1-diferența-dintre-conflict-ic-și-conflict-real">C.1 — Diferența dintre conflict IC și conflict real</h2><ul>
+<li>Un conflict <strong>IC</strong> — o insultă între personaje, o dispută teritorială, o trădare jucată — face parte din poveste și nu are nevoie de intervenția staff-ului cât timp regulile de luptă (A.5, Secțiunile 9–12) sunt respectate.</li>
+<li>Un conflict <strong>real (OOC)</strong> — un jucător se simte hărțuit în realitate, suspectează trișat, sau altul refuză constant să respecte regulile de roleplay — se raportează prin tichet, exact ca în regulamentul principal (<a class="xref-link" href="index.html#secțiunea-15-raportări-contestații-și-staff">Secțiunea 15</a>).</li>
+<li>Staff-ul nu arbitrează cine „a câștigat” o ceartă de roleplay și nu alege o parte într-o dispută pur IC; intervine doar când o regulă scrisă este încălcată.</li>
+</ul><h2 id="c.2-procesul-de-mediere">C.2 — Procesul de mediere</h2><ul>
+<li>Orice jucător poate deschide un tichet de „dispută de roleplay” dacă celălalt refuză constant să joace corect un conflict (de exemplu nu acceptă niciodată o înfrângere, oricât de clar ar fi rezultatul, sau forțează acțiuni prin powergaming).</li>
+<li>Tichetul trebuie să includă: o scurtă descriere a disputei, numele celorlalți implicați și dovezi (capturi de chat, clipuri) acolo unde există.</li>
+<li>Un membru staff neimplicat în dispută mediază, ascultă ambele părți și poate propune o rezolvare de roleplay (reluarea scenei, un compromis între povești) sau poate aplica o sancțiune dacă identifică o abatere clară (FailRP, powergaming, RDM — <strong><a class="xref-link" href="#secțiunea-a-reguli-generale-de-interpretare">Secțiunea A</a></strong>).</li>
+<li>Medierea de roleplay nu suspendă sancțiunile T1–T4 aplicabile faptei; cele două pot merge în paralel.</li>
+</ul><h2 id="c.3-refuzul-rezultatului-unui-conflict-failrp-de-rezultat">C.3 — Refuzul rezultatului unui conflict (FailRP de rezultat)</h2><ul>
+<li><strong>(T2)</strong> Refuzul repetat de a accepta rezultatul logic al unei lupte, capturări sau negocieri IC (de exemplu „personajul meu nu moare niciodată” sau ignorarea unei predări acceptate) este FailRP.</li>
+<li>Dezacordul ocazional, jucat în poveste („nu mă predau, dar continui să lupt”), rămâne roleplay legitim — diferența e între <strong>a juca o alegere a personajului</strong> și <strong>a nega mecanic un rezultat deja stabilit</strong> de regulile de luptă.</li>
+</ul><h2 id="c.4-legătura-cu-conflictele-mari-raid-asediu-război">C.4 — Legătura cu conflictele mari (raid, asediu, război)</h2><ul>
+<li>Disputele teritoriale, de alianțe sau de război urmează strict Secțiunile 9–12 din regulamentul principal (condiții, calendar, aprobare admin) — <a class="xref-link" href="#secțiunea-c-conflicte-și-dispute-de-roleplay">Secțiunea C</a> de aici nu creează o cale alternativă de a declara conflict, ci doar rezolvă disputele de <em>comportament</em> din interiorul unui conflict deja permis.</li>
+<li>Dacă un conflict mare (asediu, război) degenerează în abateri reale (trișat, hărțuire, RDM în afara contextului permis), se raportează separat, prin tichet, ca orice altă abatere.</li>
+</ul></div>
+<div class="doc-section" id="docsec-secțiunea-d-evenimente-și-rolul-staff-ului"><h1 id="secțiunea-d-evenimente-și-rolul-staff-ului">Secțiunea D — Evenimente și rolul staff-ului</h1><p><strong>Pe scurt:</strong> staff-ul organizează periodic evenimente de roleplay (vezi și <a class="xref-link" href="index.html#secțiunea-14-calendarul-evenimentelor-serverului">Secțiunea 14</a> din regulamentul principal) și poate „juca” roluri speciale (NPC, moderator de scenă) — dar doar punctual, niciodată cu efect automat asupra vistieriilor sau teritoriilor reale, fără acordul explicit al celor implicați.</p><h2 id="d.1-tipuri-de-evenimente-de-roleplay">D.1 — Tipuri de evenimente de roleplay</h2><p>Pe lângă evenimentele din 14.1 (Cupa Regatului, Turnirul Cavaleresc, Târgurile, Concursul de construcții, Reconstituirea istorică, Cruciada/Războiul Sfânt și evenimentele tematice libere), staff-ul poate organiza sau sprijini:</p><ul>
+<li><strong>Curți și audiențe regizate</strong> — o sesiune de roleplay la care participă mai multe națiuni, cu un admin ca moderator neutru, de regulă legată de o dispută mare sau de o ceremonie (vezi <a class="xref-link" href="#b.2-ceremonii-de-învestitură">B.2</a>–B.3).</li>
+<li><strong>Scenarii de criză</strong> — un eveniment scenat (invazie, epidemie, dezastru) cu reguli stabilite dinainte, inclusiv dacă implică „moarte” temporară sau pierderi simbolice, mereu cu acordul explicit al participanților.</li>
+<li><strong>Judecăți publice</strong> — o scenă de roleplay pentru a rezolva o trădare sau o crimă majoră în poveste, separată de orice sancțiune reală aplicată de staff (vezi <a class="xref-link" href="#c.1-diferența-dintre-conflict-ic-și-conflict-real">C.1</a>).</li>
+<li><strong>Cruciade și conflicte religioase</strong> — un eveniment scenat între două sau mai multe religii (13.2), cu obiective, participanți și teren stabilite dinainte de staff; rămâne roleplay regizat și nu afectează teritorii sau vistierii reale decât dacă e însoțit, separat, de un război declarat oficial (<a class="xref-link" href="index.html#secțiunea-12-războaie-tratate-și-pace">Secțiunea 12</a> din regulamentul principal).</li>
+<li><strong>Orice alt eveniment tematic medieval</strong> propus de comunitate — turniruri regionale, pelerinaje, nunți regale, festivaluri, concursuri ceremoniale — staff-ul rămâne deschis la idei noi, atât timp cât respectă tema istorică a serverului (<a class="xref-link" href="index.html#secțiunea-3-lumea-medievală-tema-serverului">Secțiunea 3</a>) și nu oferă avantaje mecanice reale (14.2).</li>
+</ul><h2 id="d.2-rolul-staff-ului-ca-moderator-sau-npc">D.2 — Rolul staff-ului ca moderator sau NPC</h2><ul>
+<li>Un membru staff poate interpreta temporar un rol (un sol, un negustor straniu, un conducător NPC dintr-o altă regiune) exclusiv în cadrul unui eveniment anunțat.</li>
+<li><strong>„God-mode”-ul</strong> folosit de staff într-un eveniment (invincibilitate, teleportare, efecte speciale) este permis <strong>doar</strong> pentru acel eveniment și <strong>nu</strong> poate fi folosit pentru a decide, direct și fără acordul jucătorilor implicați, rezultate reale asupra vistieriilor, teritoriilor sau titlurilor — acestea rămân guvernate de Secțiunile 6–13 din regulamentul principal și de Partea II de aici.</li>
+<li>Orice recompensă sau consecință a unui eveniment scenat se anunță clar dinainte (ce se poate câștiga, ce se poate pierde), ca participanții să aleagă în cunoștință de cauză.</li>
+</ul><h2 id="d.3-participare-și-recompense">D.3 — Participare și recompense</h2><ul>
+<li>Participarea rămâne mereu opțională (vezi <a class="xref-link" href="index.html#organizare-și-recompense">14.2</a>); niciun eveniment de roleplay nu poate forța un jucător să-și riște teritoriul, vistieria sau echipamentul fără acordul lui explicit.</li>
+<li>Recompensele vin din <strong>Rezerva Regatului</strong> (vezi <a class="xref-link" href="index.html#taxa-de-întreținere">6.4</a> și <a class="xref-link" href="#secțiunea-g-taxe-vistierii-și-administrare-financiară">Secțiunea G</a> de aici) — aur, titluri cosmetice sau obiecte decorative, niciodată echipament interzis sau avantaje mecanice reale.</li>
+</ul></div>
+<div class="doc-section" id="docsec-partea-ii-economie"><h1 id="partea-ii-economie">PARTEA II — ECONOMIE</h1><p><strong>Acesta este regulamentul economic anunțat la <a class="xref-link" href="index.html#ce-rămâne-neschimbat">Secțiunea 6.7</a> din regulamentul principal.</strong> El nu înlocuiește taxa de întreținere și vistieriile deja descrise la <a class="xref-link" href="index.html#secțiunea-6-aur-și-taxe">Secțiunea 6</a> — le păstrează identice și adaugă, peste ele, comerțul liber, piețele, salariile de roleplay și reguli clare de administrare financiară.</p></div>
+<div class="doc-section" id="docsec-secțiunea-e-moneda-și-resursele"><h1 id="secțiunea-e-moneda-și-resursele">Secțiunea E — Moneda și resursele</h1><p><strong>Pe scurt:</strong> aurul rămâne singura „monedă” recunoscută de regulament, exact ca la <a class="xref-link" href="index.html#ce-este-aurul">Secțiunea 6.1</a>. Nimic din acest document nu introduce bani reali, puncte cumpărate sau cripto-monede.</p><h2 id="e.1-unitatea-de-bază-și-unitățile-mici">E.1 — Unitatea de bază și unitățile mici</h2><ul>
+<li><strong>Lingoul de aur</strong> rămâne unitatea oficială de cont (<a class="xref-link" href="index.html#ce-este-aurul">Secțiunea 6.1</a>); blocul de aur echivalează 9 lingouri, exact ca în joc.</li>
+<li>Pentru tranzacții mici, <strong>un lingou de aur echivalează 9 pepite de aur (gold nuggets)</strong>, aceeași conversie ca la topire/fabricare în joc — nu o rată artificială inventată de regulament. Pepitele sunt utile pentru plăți mărunte (o pâine, o noapte de cazare la han) fără să rupi un lingou întreg în roleplay.</li>
+<li><strong>(T2)</strong> Nicio altă resursă (diamant, smarald, fier) nu este monedă oficială — poate fi, în continuare, obiect de troc direct (vezi <a class="xref-link" href="index.html#ce-este-aurul">6.1</a> și <strong>F.1</strong>), dar nu intră în niciun calcul de taxă, salariu sau preț fixat de acest regulament.</li>
+</ul><h2 id="e.2-metalele-ceremoniale-ca-rezervă-de-valoare">E.2 — Metalele ceremoniale ca rezervă de valoare</h2><ul>
+<li>Armurile și obiectele din <strong>Gold, Silver, Bronze și Copper</strong> rămân interzise în luptă (<a class="xref-link" href="index.html#armuri-permise-și-interzise">Secțiunea 4.1</a>) și permise doar ceremonial — pe plan economic, ele pot servi drept <strong>obiecte de avere și prestigiu</strong>: cadouri diplomatice, zestre, premii la evenimente (14.1) sau decor de curte, fără nicio valoare fixă impusă de regulament.</li>
+<li>Comerțul cu astfel de obiecte ceremoniale urmează regulile de troc liber de la <strong>F.1</strong> — prețul se negociază între părți, nu este stabilit de regulament.</li>
+</ul></div>
+<div class="doc-section" id="docsec-secțiunea-f-comerț-și-piață"><h1 id="secțiunea-f-comerț-și-piață">Secțiunea F — Comerț și piață</h1><p><strong>Pe scurt:</strong> trocul direct rămâne mereu valabil și liber, fără obligația de a folosi aur (<a class="xref-link" href="index.html#ce-este-aurul">Secțiunea 6.1</a>). Peste el, Secțiunea asta adaugă piețe oficiale, prețuri orientative și reguli simple pentru comerțul dintre națiuni.</p><h2 id="f.1-troc-liber">F.1 — Troc liber</h2><ul>
+<li>Jucătorii pot schimba orice bunuri direct — unelte, resurse, echipament permis, hrană — fără să folosească deloc aurul, exact ca până acum (6.1). Regulamentul economic nu obligă nicio tranzacție să treacă prin aur.</li>
+<li><strong>(T2–T3)</strong> Înșelăciunea într-o tranzacție directă (promisiunea unui bun și predarea altuia, sau nepredarea bunului promis) rămâne interzisă conform Secțiunii 9 din regulamentul principal; gravitatea depinde de valoarea și intenția înșelăciunii.</li>
+</ul><h2 id="f.2-piețe-oficiale">F.2 — Piețe oficiale</h2><ul>
+<li>Orice oraș de nivel <strong>Târg</strong> sau peste (vezi <a class="xref-link" href="index.html#titlul-conducătorului-ierarhia-bazată-pe-așezare-și-pe-fapte">13.3</a>) ar trebui să aibă o zonă dedicată de piață sau comerț, conform clădirilor recomandate la 13.3.</li>
+<li>Piața unui oraș este deschisă oricărui vizitator, indiferent de națiune, cu excepția perioadelor de conflict activ (raid, asediu, război — Secțiunile 9–12), când Lordul poate restricționa accesul străinilor.</li>
+<li><strong>Prețuri orientative</strong> (nu obligatorii, ajustabile liber de piață și de negociere): un lingou de aur pentru o unealtă completă din fier, o pepită de aur pentru o porție de hrană gătită sau o noapte la han, 2–3 lingouri pentru o piesă de armură din materialele permise (4.1). Staff-ul nu impune și nu verifică aceste prețuri — sunt un punct de plecare pentru negociere, nu o listă fixă.</li>
+<li><strong>(T2)</strong> Fraudarea deliberată a unei piețe (de exemplu anunțarea unui preț fals pentru a atrage cumpărători, apoi retragerea bunului) se tratează ca înșelăciune (F.1).</li>
+</ul><h2 id="f.3-comerț-între-națiuni-și-taxe-vamale">F.3 — Comerț între națiuni și taxe vamale</h2><ul>
+<li>O națiune poate stabili, prin decizia conducătorului (13.1), <strong>taxe vamale proprii</strong> pentru comerțul care trece prin teritoriul ei — de exemplu un procent din marfa unui convoi de altă națiune care traversează un oraș.</li>
+<li>Taxele vamale sunt o decizie politică internă, nu o regulă impusă de acest document; se anunță public (Discord sau la intrarea în oraș) ca vizitatorii să știe dinainte.</li>
+<li><strong>(T2)</strong> Perceperea unei taxe vamale nedeclarate, prin confiscare surprinsă, se tratează ca furt (<a class="xref-link" href="index.html#secțiunea-9-protecția-jucătorilor-și-a-lumii">Secțiunea 9</a> din regulamentul principal), nu ca vamă legitimă.</li>
+</ul><h2 id="f.4-târgurile-de-eveniment">F.4 — Târgurile de eveniment</h2><ul>
+<li><strong>Târgul de Primăvară/Toamnă</strong> (14.1) rămâne evenimentul oficial unde staff-ul poate cumpăra bunuri la <strong>prețuri fixe</strong>, plătite direct din Rezerva Regatului (6.4/<strong>G.4</strong>) — singurul context în care regulamentul fixează explicit un preț.</li>
+<li>În afara acestor târguri, niciun preț nu este fixat sau garantat de staff.</li>
+</ul></div>
+<div class="doc-section" id="docsec-secțiunea-g-taxe-vistierii-și-administrare-financiară"><h1 id="secțiunea-g-taxe-vistierii-și-administrare-financiară">Secțiunea G — Taxe, vistierii și administrare financiară</h1><p><strong>Pe scurt:</strong> taxa de întreținere (6.4), taxele fixe de înființare (6.8) și cele trei niveluri de vistierie (oraș, națiune, Rezerva Regatului) rămân exact ca în regulamentul principal. Secțiunea asta adaugă reguli clare despre cine vede, cine administrează și cum se raportează fiecare.</p><h2 id="g.1-taxa-de-întreținere-transparență">G.1 — Taxa de întreținere: transparență</h2><ul>
+<li>Valoarea taxei (1 lingou/chunk/săptămână, vezi <a class="xref-link" href="index.html#taxa-de-întreținere">6.4</a>) și momentul exact al calculului rămân cele din regulamentul principal.</li>
+<li><strong>(T1)</strong> Lordul publică, cel puțin o dată pe lună, soldul vistieriei orașului în canalul propriu de Discord (vezi <a class="xref-link" href="index.html#întemeierea-unui-oraș-pașii-și-cererea-pe-discord">8.2</a>) — o cifră simplă, fără obligația unui raport detaliat.</li>
+<li>Orice rezident poate cere Lordului, în roleplay sau pe Discord, soldul curent; refuzul repetat și nejustificat de a-l comunica poate fi raportat ca administrare defectuoasă (vezi <strong>B.3</strong>, înlocuirea pentru inactivitate).</li>
+</ul><h2 id="g.1b-taxele-fixe-de-înființare">G.1b — Taxele fixe de înființare</h2><ul>
+<li>Taxele fixe de la <strong><a class="xref-link" href="index.html#taxe-fixe-de-înființare-și-administrative">Secțiunea 6.8</a></strong> (înființare oraș, înființare națiune, fondare religie, redenumire, schimbare de capitală) merg direct în <strong>Rezerva Regatului</strong>, niciodată într-o vistierie de oraș sau națiune — ele nu sunt o sursă de venit pentru conducător, ci o condiție administrativă de aprobare.</li>
+<li>Valorile sunt fixe și publice (vezi tabelul de la 6.8); staff-ul nu negociază și nu reduce taxa de la caz la caz, pentru ca procesul să rămână egal pentru toți jucătorii.</li>
+<li>O cerere respinsă pentru alte motive decât taxa (nume duplicat, distanță insuficientă etc.) nu returnează taxa deja plătită — cererea se poate depune din nou, cu taxa recalculată la a doua depunere.</li>
+</ul><h2 id="g.2-trezorierii">G.2 — Trezorierii</h2><ul>
+<li>Lordul (sau conducătorul de națiune, pentru vistieria națiunii) poate numi unul sau mai mulți trezorieri, cu drept de retragere din vistierie (6.2, 6.6).</li>
+<li>Un trezorier <strong>nu poate</strong> schimba valoarea taxei de întreținere, nu poate muta fonduri către o altă vistierie fără acordul Lordului/conducătorului și nu poate retrage aur în folos personal — acestea se tratează ca furt (<a class="xref-link" href="index.html#secțiunea-9-protecția-jucătorilor-și-a-lumii">Secțiunea 9</a> din regulamentul principal).</li>
+<li><strong>(T2)</strong> Numirea unui trezorier doar pentru a-l face responsabil de o vistierie golită deliberat de altcineva (țap ispășitor) este interzisă — răspunderea pentru fonduri rămâne, în primul rând, a Lordului/conducătorului care a făcut numirea.</li>
+</ul><h2 id="g.3-vistieria-națiunii-flux-și-audit">G.3 — Vistieria națiunii: flux și audit</h2><ul>
+<li>Vistieria națiunii se alimentează din cotele orașelor membre (6.4) și din tributul de război (<a class="xref-link" href="index.html#secțiunea-12-războaie-tratate-și-pace">Secțiunea 12</a> din regulamentul principal); conducătorul o administrează la fel ca un Lord vistieria orașului (6.6).</li>
+<li><strong>(T1)</strong> Conducătorul publică, lunar, soldul vistieriei naționale orașelor membre (de exemplu în canalul comun de Discord al națiunii) — aceeași obligație de transparență ca la G.1, la nivel de națiune.</li>
+<li>Un oraș membru poate cere, prin roleplay sau tichet, clarificări despre folosirea vistieriei naționale dacă suspectează o administrare incorectă; staff-ul poate verifica jurnalul serverului dacă se deschide un tichet formal.</li>
+</ul><h2 id="g.4-rezerva-regatului-folosire-și-transparență">G.4 — Rezerva Regatului: folosire și transparență</h2><ul>
+<li>Rezerva Regatului rămâne administrată exclusiv de admini (6.4) și finanțează recompensele evenimentelor oficiale (14.2) și târgurile de eveniment (<strong>F.4</strong>).</li>
+<li>Staff-ul publică, periodic, un rezumat simplu al folosirii Rezervei (de exemplu „luna aceasta: X lingouri distribuite la Cupa Regatului, Y lingouri la reconstrucții”) — fără detalii interne de administrare server.</li>
+<li>Rezerva Regatului nu poate fi folosită pentru a avantaja direct o națiune sau un jucător în afara evenimentelor anunțate public.</li>
+</ul></div>
+<div class="doc-section" id="docsec-secțiunea-h-salarii-și-compensații-de-roleplay"><h1 id="secțiunea-h-salarii-și-compensații-de-roleplay">Secțiunea H — Salarii și compensații de roleplay</h1><p><strong>Pe scurt:</strong> o națiune poate alege să-și plătească, din propria vistierie, soldații și funcționarii — e un sistem opțional de roleplay, nu o obligație a regulamentului, și nu implică niciodată bani reali.</p><h2 id="h.1-soldă-pentru-recruiți-și-armată">H.1 — Soldă pentru recruiți și armată</h2><ul>
+<li>Conducătorul unei națiuni poate stabili o <strong>soldă</strong> (plată periodică în aur) pentru recruiții din 13.6 și pentru soldații reali ai armatei, plătită din vistieria națiunii (6.6) sau a orașului care îi găzduiește.</li>
+<li>Valoarea soldei, frecvența plății și cine o primește sunt decizii interne ale națiunii (13.1) — regulamentul nu impune o sumă sau un calendar fix.</li>
+<li>Recruiții din 13.6 fiind săteni recrutați de mod, nu jucători, solda lor e pur simbolică/de roleplay — nu are efect mecanic asupra comportamentului lor în joc.</li>
+</ul><h2 id="h.2-compensarea-funcțiilor-administrative">H.2 — Compensarea funcțiilor administrative</h2><ul>
+<li>Un Lord sau conducător poate decide să plătească o soldă de roleplay comandanților (General, Căpitan), trezorierilor sau altor funcții administrative ale orașului/națiunii, din aceeași vistierie pe care o administrează.</li>
+<li>Aceste plăți rămân interne și opționale; absența lor nu constituie o abatere și nu poate fi reclamată ca atare.</li>
+</ul><h2 id="h.3-fără-plată-în-bani-reali">H.3 — Fără plată în bani reali</h2><ul>
+<li><strong>(T4)</strong> La fel ca la <a class="xref-link" href="index.html#ce-este-aurul">Secțiunea 6.1</a>, nicio soldă, salariu sau compensație din acest document nu se poate plăti, direct sau indirect, în bani reali, carduri, cripto-monede sau orice echivalent din afara jocului. Orice încercare de a lega o plată „in-game” de o plată reală se tratează ca abatere gravă, fără apel.</li>
+</ul></div>
+<div class="doc-section" id="docsec-secțiunea-i-faliment-datorii-și-fraudă-economică"><h1 id="secțiunea-i-faliment-datorii-și-fraudă-economică">Secțiunea I — Faliment, datorii și fraudă economică</h1><p><strong>Pe scurt:</strong> regulile de faliment din <a class="xref-link" href="index.html#vistierie-goală-și-faliment">Secțiunea 6.5</a> rămân neschimbate. Secțiunea asta adaugă doar ce se întâmplă cu datoriile dintre națiuni și cum se tratează frauda economică reală (nu cea de roleplay).</p><h2 id="i.1-faliment-recapitulare-și-completare">I.1 — Faliment (recapitulare și completare)</h2><ul>
+<li>Perioada de grație de 7 zile, pierderea temporară a bonusurilor de nivel și interdicția de a întemeia orașe noi sau de a declara conflict în faliment rămân exact cele din <strong><a class="xref-link" href="index.html#vistierie-goală-și-faliment">Secțiunea 6.5</a></strong> din regulamentul principal.</li>
+<li><strong>Datoria între națiuni</strong> (de exemplu un tribut de război neplătit, vezi <a class="xref-link" href="index.html#tratate-cereri-și-armistițiu">12.3</a>) este o chestiune de roleplay și diplomație, nu una mecanică — regulamentul nu confiscă automat teritoriu sau aur pentru o datorie neplătită; consecințele (ruperea unui tratat, reluarea războiului) se joacă prin Secțiunile 11–12 din regulamentul principal.</li>
+</ul><h2 id="i.2-fraudă-economică">I.2 — Fraudă economică</h2><ul>
+<li><strong>(T3) Duplicarea de aur sau de bunuri</strong>, prin orice bug sau exploit, rămâne interzisă exact ca la <a class="xref-link" href="index.html#secțiunea-7-conturi-multiple-și-exploatare-de-bug-uri">Secțiunea 7</a> din regulamentul principal, inclusiv orice exploatare a sistemului de vistierie.</li>
+<li><strong>(T2–T3) Scam-ul economic de mare amploare</strong> — o înșelăciune organizată, care afectează o vistierie de oraș sau de națiune întreagă, nu doar o tranzacție individuală — se tratează mai grav decât o înșelăciune F.1 obișnuită, proporțional cu paguba produsă.</li>
+<li><strong>(T2) Abuzul unei poziții de trezorier</strong> pentru a devia fonduri către sine sau către o altă vistierie, fără acordul Lordului/conducătorului, se tratează ca furt calificat (<a class="xref-link" href="index.html#secțiunea-9-protecția-jucătorilor-și-a-lumii">Secțiunea 9</a> din regulamentul principal).</li>
+</ul><h2 id="i.3-sancțiuni-economice">I.3 — Sancțiuni economice</h2><ul>
+<li>Aurul sau bunurile obținute dovedit prin duplicare, exploit sau fraudă se confiscă, indiferent unde au ajuns (vistierie, inventar personal).</li>
+<li>Un trezorier găsit vinovat de abuz își pierde dreptul de retragere permanent, la toate vistieriile din acel moment, indiferent de națiune; Lordul/conducătorul care l-a numit nu este sancționat automat, dar răspunde de o nouă numire mai atentă.</li>
+<li>Restul sancțiunilor (bans, avertismente) urmează scala T1–T4 din regulamentul principal, la fel ca orice altă abatere.</li>
+</ul></div>
+<div class="doc-section" id="docsec-secțiunea-j-ce-rămâne-neschimbat"><h1 id="secțiunea-j-ce-rămâne-neschimbat">Secțiunea J — Ce rămâne neschimbat</h1><p>Pentru claritate, ca și la <a class="xref-link" href="index.html#ce-rămâne-neschimbat">Secțiunea 6.7</a> din regulamentul principal, acest document <strong>nu introduce</strong>:</p><ul>
+<li>bani reali, sub nicio formă, denumire sau intermediere (<a class="xref-link" href="index.html#ce-este-aurul">Secțiunea 6.1</a>, <a class="xref-link" href="#h.3-fără-plată-în-bani-reali">H.3</a>);</li>
+<li>un magazin al serverului cu prețuri impuse — doar prețurile orientative de la <strong>F.2</strong> și prețurile fixe, limitate, ale târgurilor de eveniment (<strong>F.4</strong>);</li>
+<li>obligativitatea de a folosi aur în locul trocului direct (<strong>F.1</strong>);</li>
+<li>confiscare automată de teritoriu pentru datorii neplătite între națiuni (<strong>I.1</strong>) — acestea rămân roleplay și diplomație.</li>
+</ul><p>Regulamentul principal (toate secțiunile, inclusiv sancțiunile T1–T4, glosarul și procesul de contestații de la <a class="xref-link" href="index.html#secțiunea-15-raportări-contestații-și-staff">Secțiunea 15</a>) rămâne documentul de bază; acest document se citește împreună cu el, nu în locul lui.</p><div class="closing">
+<p><em>Roleplay și Economie — completare la Regulamentul Regatului The New World.</em></p>
+<p><em>Pentru întrebări, tichet pe Discord.</em></p>
+</div></div>
+      <div class="closing">
+        <p><em>The New World &mdash; o lume medievală construită de jucătorii săi.</em></p>
+        <p><em>Pentru întrebări, tichet pe Discord.</em></p>
+      </div>
+
+      <footer class="site-footer">
+        Roleplay și Economie — The New World &middot; ediție revizuită, Decembrie 2026
+      </footer>
+    </div>
+  </main>
+</div>
+
+<a href="#" class="to-top" id="toTop" aria-label="&#206;napoi sus">&#8679;</a>
+
+<button type="button" class="return-link" id="returnLink">
+  <span class="return-link-arrow">&#8630;</span>
+  <span class="return-link-label" id="returnLinkLabel">Întoarce-te unde ai rămas</span>
+</button>
+
+<div class="assistant-teaser" id="assistantTeaser">
+  <button type="button" class="assistant-teaser-close" id="assistantTeaserClose" aria-label="Închide">&#10005;</button>
+  <span>Poți să mă întrebi orice despre regulament!</span>
+</div>
+
+<button class="assistant-toggle" id="assistantToggle" type="button" aria-label="Întreabă regulamentul" title="Întreabă regulamentul">
+  <img class="assistant-toggle-icon" src="assets/revex-icon.png" alt="Revex">
+  <span class="assistant-toggle-label">Revex</span>
+</button>
+
+<div class="assistant-panel" id="assistantPanel">
+  <div class="assistant-panel-header">
+    <span>Întreabă regulamentul</span>
+    <button type="button" class="assistant-close" id="assistantClose" aria-label="Închide">&#10005;</button>
+  </div>
+  <p class="assistant-hint" id="assistantHint">Scrie o întrebare în cuvintele tale &mdash; găsesc cele mai apropiate răspunsuri din regulament. Nu ține loc de staff &mdash; pentru dispute sau sancțiuni, tichet pe Discord.</p>
+  <div class="assistant-messages" id="assistantMessages"></div>
+  <form class="assistant-form" id="assistantForm">
+    <input type="text" id="assistantInput" class="assistant-input" placeholder="Ex: pot să fur dintr-o casă încuiată?" autocomplete="off">
+    <button type="submit" class="assistant-submit" aria-label="Trimite">&#8594;</button>
+  </form>
+</div>
+
+<script src="assets/search.js"></script>
+<script>
+(function () {
+  window.addEventListener('scroll', function () {
+    document.getElementById('toTop').classList.toggle('visible', window.scrollY > 500);
+  });
+  document.querySelectorAll('.content table').forEach(function (t) {
+    var wrap = document.createElement('div');
+    wrap.className = 'table-scroll';
+    t.parentNode.insertBefore(wrap, t);
+    wrap.appendChild(t);
+  });
+
+  // ---------- Single-section navigation ----------
+  // Each top-level section (Introducere + fiecare "Secțiunea N") is wrapped in its
+  // own .doc-section div. Only one is shown at a time; picking a link in the
+  // sidebar (or a search result) swaps which one is visible instead of scrolling
+  // through the whole document.
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.doc-section'));
+  var defaultSectionId = sections.length ? sections[0].id : null;
+
+  function sectionIdForAnchor(anchor) {
+    if (!anchor) return null;
+    var el = document.getElementById(anchor);
+    if (!el) return null;
+    var sec = el.closest ? el.closest('.doc-section') : null;
+    return sec ? sec.id : null;
+  }
+
+  function showSectionById(secId) {
+    if (!sections.some(function (s) { return s.id === secId; })) {
+      secId = defaultSectionId;
+    }
+    sections.forEach(function (s) {
+      s.classList.toggle('is-active', s.id === secId);
+    });
+    return secId;
+  }
+
+  function markCurrentNav(secId, anchor) {
+    document.querySelectorAll('.sidebar a.current').forEach(function (a) {
+      a.classList.remove('current');
+    });
+    var bare = secId ? secId.replace(/^docsec-/, '') : '';
+    if (bare) {
+      document.querySelectorAll('.sidebar a[href="#' + bare + '"]').forEach(function (a) {
+        a.classList.add('current');
+      });
+    }
+    if (anchor && anchor !== bare) {
+      document.querySelectorAll('.sidebar a[href="#' + anchor + '"]').forEach(function (a) {
+        a.classList.add('current');
+      });
+    }
+  }
+
+  // ---------- Flash highlight: make the match you searched for jump out ----------
+  // When a search-bar or "Ask the ruleset" result lands you on a section, the
+  // matched word(s) get wrapped in <mark class="ntw-flash"> (pulsing highlight,
+  // see style.css) so you can find them at a glance instead of re-reading the
+  // whole section. Highlights are temporary: cleared on the next navigation and
+  // auto-removed a few seconds after they appear.
+  function clearFlashHighlights() {
+    document.querySelectorAll('mark.ntw-flash').forEach(function (m) {
+      var parent = m.parentNode;
+      if (!parent) return;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+  }
+
+  function highlightTerms(container, terms) {
+    clearFlashHighlights();
+    if (!container || !terms || !terms.length) return null;
+    var norm = typeof window.ntwNormalize === 'function' ? window.ntwNormalize : function (s) { return (s || '').toLowerCase(); };
+    var cleanTerms = [];
+    terms.forEach(function (t) {
+      var nt = norm(t).trim();
+      if (nt.length > 1 && cleanTerms.indexOf(nt) === -1) cleanTerms.push(nt);
+    });
+    if (!cleanTerms.length) return null;
+    cleanTerms.sort(function (a, b) { return b.length - a.length; });
+
+    var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var p = node.parentNode;
+        if (!p || !node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        if (p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE' || p.nodeName === 'MARK') return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    var n;
+    while ((n = walker.nextNode())) { nodes.push(n); }
+
+    var firstMark = null;
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      var normText = norm(text);
+      var ranges = [];
+      cleanTerms.forEach(function (term) {
+        var from = 0;
+        while (true) {
+          var idx = normText.indexOf(term, from);
+          if (idx === -1) break;
+          ranges.push([idx, idx + term.length]);
+          from = idx + term.length;
+        }
+      });
+      if (!ranges.length) return;
+      ranges.sort(function (a, b) { return a[0] - b[0]; });
+      var merged = [];
+      ranges.forEach(function (r) {
+        var last = merged[merged.length - 1];
+        if (last && r[0] < last[1]) {
+          last[1] = Math.max(last[1], r[1]);
+        } else {
+          merged.push(r.slice());
+        }
+      });
+
+      var frag = document.createDocumentFragment();
+      var cursor = 0;
+      merged.forEach(function (r) {
+        if (r[0] > cursor) frag.appendChild(document.createTextNode(text.slice(cursor, r[0])));
+        var mark = document.createElement('mark');
+        mark.className = 'ntw-flash';
+        mark.textContent = text.slice(r[0], r[1]);
+        frag.appendChild(mark);
+        if (!firstMark) firstMark = mark;
+        cursor = r[1];
+      });
+      if (cursor < text.length) frag.appendChild(document.createTextNode(text.slice(cursor)));
+      node.parentNode.replaceChild(frag, node);
+    });
+
+    if (firstMark) {
+      setTimeout(clearFlashHighlights, 4200);
+    }
+    return firstMark;
+  }
+
+  function goToAnchor(anchor, opts) {
+    opts = opts || {};
+    var secId = (anchor && sectionIdForAnchor(anchor)) || defaultSectionId;
+    secId = showSectionById(secId);
+    markCurrentNav(secId, anchor);
+    if (opts.updateHash !== false) {
+      if (anchor) {
+        history.replaceState(null, '', '#' + anchor);
+      } else {
+        history.replaceState(null, '', location.pathname);
+      }
+    }
+    if (opts.scroll !== false) {
+      requestAnimationFrame(function () {
+        var sectionEl = document.getElementById(secId);
+        var firstMark = null;
+        if (opts.highlight && opts.highlight.length && sectionEl) {
+          firstMark = highlightTerms(sectionEl, opts.highlight);
+        } else {
+          clearFlashHighlights();
+        }
+        if (firstMark) {
+          firstMark.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          return;
+        }
+        var target = anchor ? document.getElementById(anchor) : null;
+        if (target && 'docsec-' + anchor !== secId) {
+          target.scrollIntoView({ block: 'start' });
+        } else {
+          window.scrollTo(0, 0);
+        }
+      });
+    }
+    document.body.classList.remove('nav-open');
+  }
+
+  // Exposed so assets/search.js can jump to a result without a full page reload
+  // when the result points at the page already open.
+  window.ntwGoToAnchor = goToAnchor;
+  window.ntwCurrentDocSections = sections.map(function (s) { return s.id; });
+
+  // ---------- "Întoarce-te unde ai rămas": undo a cross-reference detour ----------
+  // Clicking a cross-reference (in the ruleset's own text, or the auto-linked
+  // "Secțiunea N" mentions) is a quick detour, not a deliberate "take me
+  // there" like the sidebar or search — so it leaves a breadcrumb: a floating
+  // button that jumps back to the exact anchor *and* scroll position you left,
+  // even if the detour crossed into the other document.
+  var returnStack = [];
+  var returnLink = document.getElementById('returnLink');
+
+  function updateReturnLink() {
+    if (!returnLink) return;
+    var hasCrossDoc = false;
+    try { hasCrossDoc = !!sessionStorage.getItem('ntw-return'); } catch (e) {}
+    returnLink.classList.toggle('visible', returnStack.length > 0 || hasCrossDoc);
+  }
+
+  function clearReturnTrail() {
+    returnStack = [];
+    try { sessionStorage.removeItem('ntw-return'); } catch (e) {}
+    updateReturnLink();
+  }
+  window.ntwClearReturnTrail = clearReturnTrail;
+
+  function pushReturnPoint() {
+    var rawAnchor = (location.hash || '').replace(/^#/, '');
+    var anchor = rawAnchor;
+    try { anchor = decodeURIComponent(rawAnchor); } catch (e) {}
+    returnStack.push({ anchor: anchor, scrollY: window.scrollY });
+    if (returnStack.length > 25) returnStack.shift();
+    updateReturnLink();
+  }
+
+  if (returnLink) {
+    returnLink.addEventListener('click', function () {
+      if (returnStack.length) {
+        var entry = returnStack.pop();
+        goToAnchor(entry.anchor || null, { scroll: false });
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { window.scrollTo(0, entry.scrollY); });
+        });
+        updateReturnLink();
+        return;
+      }
+      var raw = null;
+      try { raw = sessionStorage.getItem('ntw-return'); } catch (e) {}
+      if (!raw) return;
+      try {
+        var crossEntry = JSON.parse(raw);
+        sessionStorage.removeItem('ntw-return');
+        sessionStorage.setItem('ntw-restore-scroll', JSON.stringify({
+          anchor: crossEntry.anchor, scrollY: crossEntry.scrollY
+        }));
+        location.href = crossEntry.page + (crossEntry.anchor ? '#' + crossEntry.anchor : '');
+      } catch (e) {}
+    });
+  }
+  updateReturnLink();
+
+  document.querySelectorAll('.sidebar .nav-section[href^="#"], .sidebar .nav-sub[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      clearReturnTrail();
+      goToAnchor(a.getAttribute('href').slice(1));
+    });
+  });
+
+  // Cross-reference links written into the ruleset's own text (the auto-linked
+  // "Secțiunea 8.2" mentions, the quickstart steps' links, etc.) point at an
+  // in-page anchor too, so they need the same single-section-view handling as
+  // the sidebar — otherwise the browser would try to jump straight to an
+  // element sitting in a currently-hidden .doc-section and nothing would move.
+  // Every such click (other than the hero's "Începe aici" button, which is
+  // a deliberate top-level jump like the sidebar) is also a detour worth being
+  // able to undo, so it is pushed onto the return trail above.
+  document.querySelector('.content').addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var isDetour = !a.closest('.start-link');
+    if (href.charAt(0) === '#') {
+      var anchor = href.slice(1);
+      if (!anchor) return;
+      e.preventDefault();
+      if (isDetour) pushReturnPoint();
+      goToAnchor(anchor);
+      return;
+    }
+    if (isDetour && a.classList.contains('xref-link') && href.indexOf('#') !== -1) {
+      try {
+        sessionStorage.setItem('ntw-return', JSON.stringify({
+          page: location.pathname.split('/').pop() || 'index.html',
+          anchor: (location.hash || '').replace(/^#/, ''),
+          scrollY: window.scrollY
+        }));
+      } catch (err) {}
+    }
+  });
+
+  var brand = document.getElementById('sidebarBrand');
+  if (brand) {
+    brand.addEventListener('click', function (e) {
+      if (e.target.closest('.nav-close') || e.target.closest('.brand-actions')) return;
+      clearReturnTrail();
+      goToAnchor(null);
+    });
+  }
+
+  // ---------- Zi / noapte ----------
+  var themeToggle = document.getElementById('themeToggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var next = isDark ? 'light' : 'dark';
+      if (next === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      try { localStorage.setItem('ntw-theme', next); } catch (err) {}
+    });
+  }
+
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    toTop.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo(0, 0);
+    });
+  }
+
+  if (sections.length) {
+    var rawInitial = (location.hash || '').replace(/^#/, '');
+    var initial = rawInitial;
+    try { initial = decodeURIComponent(rawInitial); } catch (e) {}
+    var storedHighlight = null;
+    try {
+      var rawHighlight = sessionStorage.getItem('ntw-highlight');
+      if (rawHighlight) {
+        sessionStorage.removeItem('ntw-highlight');
+        storedHighlight = JSON.parse(rawHighlight);
+      }
+    } catch (e) {}
+    goToAnchor(initial || null, { updateHash: false, scroll: !!storedHighlight, highlight: storedHighlight });
+
+    // Landed here by pressing the "Întoarce-te unde ai rămas" button from the
+    // other document: the exact scroll position is waiting in sessionStorage,
+    // one-time use, consumed as soon as it's read.
+    var restoreScroll = null;
+    try {
+      var rawRestore = sessionStorage.getItem('ntw-restore-scroll');
+      if (rawRestore) {
+        sessionStorage.removeItem('ntw-restore-scroll');
+        restoreScroll = JSON.parse(rawRestore);
+      }
+    } catch (e) {}
+    if (restoreScroll) {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { window.scrollTo(0, restoreScroll.scrollY || 0); });
+      });
+    }
+  }
+
+  // ---------- Sidebar: drag to resize ----------
+  var sidebarEl = document.getElementById('sidebar');
+  var resizer = document.getElementById('sidebarResizer');
+  if (sidebarEl && resizer) {
+    var MIN_W = 200, MAX_W = 520;
+    var dragging = false;
+
+    function applyWidth(px) {
+      px = Math.max(MIN_W, Math.min(MAX_W, px));
+      sidebarEl.style.width = px + 'px';
+    }
+
+    try {
+      var savedWidth = parseInt(localStorage.getItem('ntw-sidebar-width'), 10);
+      if (savedWidth) { applyWidth(savedWidth); }
+    } catch (e) {}
+
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      document.body.classList.remove('sidebar-resizing');
+      try { localStorage.setItem('ntw-sidebar-width', Math.round(sidebarEl.getBoundingClientRect().width)); } catch (e) {}
+    }
+
+    // Pointer Events cover mouse, touch and pen with one code path, and
+    // setPointerCapture keeps the drag going even if the pointer briefly
+    // leaves the thin handle or moves fast - plain mousemove on window can
+    // lose track of the drag in exactly that case.
+    if (window.PointerEvent) {
+      resizer.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        dragging = true;
+        document.body.classList.add('sidebar-resizing');
+        try { resizer.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      resizer.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        applyWidth(e.clientX);
+      });
+      resizer.addEventListener('pointerup', endDrag);
+      resizer.addEventListener('pointercancel', endDrag);
+      resizer.addEventListener('lostpointercapture', endDrag);
+    } else {
+      // Fallback for older browsers without Pointer Events.
+      resizer.addEventListener('mousedown', function (e) {
+        e.preventDefault();
+        dragging = true;
+        document.body.classList.add('sidebar-resizing');
+      });
+      window.addEventListener('mousemove', function (e) { if (dragging) applyWidth(e.clientX); });
+      window.addEventListener('mouseup', endDrag);
+
+      resizer.addEventListener('touchstart', function (e) {
+        dragging = true;
+        document.body.classList.add('sidebar-resizing');
+      }, { passive: true });
+      window.addEventListener('touchmove', function (e) {
+        if (!dragging || !e.touches[0]) return;
+        applyWidth(e.touches[0].clientX);
+      }, { passive: true });
+      window.addEventListener('touchend', endDrag);
+    }
+
+    resizer.addEventListener('dblclick', function () {
+      sidebarEl.style.width = '';
+      try { localStorage.removeItem('ntw-sidebar-width'); } catch (e) {}
+    });
+  }
+
+  // ---------- Sidebar: collapse / expand ----------
+  var collapseBtn = document.getElementById('sidebarCollapseBtn');
+  var expandTab = document.getElementById('sidebarExpandTab');
+  function setSidebarCollapsed(collapsed) {
+    document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+    try { localStorage.setItem('ntw-sidebar-collapsed', collapsed ? '1' : '0'); } catch (e) {}
+  }
+  if (collapseBtn) {
+    collapseBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setSidebarCollapsed(true);
+    });
+  }
+  if (expandTab) {
+    expandTab.addEventListener('click', function () { setSidebarCollapsed(false); });
+  }
+
+  // ---------- Întreabă regulamentul (căutare locală, offline) ----------
+  var assistantToggle = document.getElementById('assistantToggle');
+  var assistantPanel = document.getElementById('assistantPanel');
+  var assistantClose = document.getElementById('assistantClose');
+  var assistantForm = document.getElementById('assistantForm');
+  var assistantInput = document.getElementById('assistantInput');
+  var assistantMessages = document.getElementById('assistantMessages');
+  var assistantHint = document.getElementById('assistantHint');
+  var assistantTeaser = document.getElementById('assistantTeaser');
+  var assistantTeaserClose = document.getElementById('assistantTeaserClose');
+  var assistantPageName = location.pathname.split('/').pop() || 'index.html';
+
+  function openAssistant() {
+    if (!assistantPanel) return;
+    assistantPanel.classList.add('open');
+    hideTeaser();
+    if (assistantInput) assistantInput.focus();
+  }
+  function closeAssistant() {
+    if (assistantPanel) assistantPanel.classList.remove('open');
+  }
+  if (assistantToggle) {
+    assistantToggle.addEventListener('click', function () {
+      if (assistantPanel && assistantPanel.classList.contains('open')) { closeAssistant(); } else { openAssistant(); }
+    });
+  }
+  if (assistantClose) { assistantClose.addEventListener('click', closeAssistant); }
+
+  // One-time teaser bubble pointing at the assistant button.
+  function hideTeaser() {
+    if (assistantTeaser) assistantTeaser.classList.remove('visible');
+    try { localStorage.setItem('ntw-assistant-teaser-seen', '1'); } catch (e) {}
+  }
+  if (assistantTeaser) {
+    var teaserSeen = false;
+    try { teaserSeen = localStorage.getItem('ntw-assistant-teaser-seen') === '1'; } catch (e) {}
+    if (!teaserSeen) {
+      setTimeout(function () { assistantTeaser.classList.add('visible'); }, 1200);
+      setTimeout(hideTeaser, 11000);
+    }
+  }
+  if (assistantTeaserClose) {
+    assistantTeaserClose.addEventListener('click', function (e) { e.stopPropagation(); hideTeaser(); });
+  }
+
+  function scrollMessagesToEnd() {
+    if (assistantMessages) assistantMessages.scrollTop = assistantMessages.scrollHeight;
+  }
+
+  function addNote(text) {
+    if (!assistantMessages) return;
+    var el = document.createElement('div');
+    el.className = 'assistant-msg assistant-msg-assistant';
+    el.textContent = text;
+    assistantMessages.appendChild(el);
+    scrollMessagesToEnd();
+  }
+
+  function addResultCards(results) {
+    if (!assistantMessages) return;
+    if (!results.length) {
+      addNote('N-am găsit nimic legat de asta în regulament. Încearcă alte cuvinte, sau întreabă pe Discord, printr-un tichet.');
+      return;
+    }
+    results.forEach(function (r) {
+      var card = document.createElement('a');
+      card.className = 'assistant-card';
+      card.href = r.href;
+      card.setAttribute('data-page', r.page);
+      card.setAttribute('data-anchor', r.anchor);
+      card.setAttribute('data-tokens', JSON.stringify(r.tokens || []));
+      var html = '';
+      if (r.docLabel) { html += '<span class="search-doc-tag">' + r.docLabel + '</span>'; }
+      html += '<div class="assistant-card-title">' + r.titleHtml + '</div>';
+      html += '<div class="assistant-card-snippet">' + r.snippetHtml + '</div>';
+      card.innerHTML = html;
+      assistantMessages.appendChild(card);
+    });
+    scrollMessagesToEnd();
+  }
+
+  if (assistantMessages) {
+    assistantMessages.addEventListener('click', function (ev) {
+      var link = ev.target.closest('.assistant-card');
+      if (!link) return;
+      var page = link.getAttribute('data-page');
+      var anchor = link.getAttribute('data-anchor');
+      var tokens = [];
+      try { tokens = JSON.parse(link.getAttribute('data-tokens') || '[]'); } catch (e) {}
+      if (typeof window.ntwClearReturnTrail === 'function') { window.ntwClearReturnTrail(); }
+      if (page === assistantPageName && typeof window.ntwGoToAnchor === 'function') {
+        ev.preventDefault();
+        window.ntwGoToAnchor(anchor, { highlight: tokens });
+        closeAssistant();
+      } else if (typeof window.ntwStoreHighlightForNextLoad === 'function') {
+        window.ntwStoreHighlightForNextLoad(tokens);
+      }
+    });
+  }
+
+  if (assistantForm) {
+    assistantForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = (assistantInput && assistantInput.value || '').trim();
+      if (!q || typeof window.ntwAnswerSearch !== 'function') return;
+      assistantInput.value = '';
+      if (assistantHint) assistantHint.style.display = 'none';
+      var userEl = document.createElement('div');
+      userEl.className = 'assistant-msg assistant-msg-user';
+      userEl.textContent = q;
+      assistantMessages.appendChild(userEl);
+      scrollMessagesToEnd();
+      window.ntwAnswerSearch(q, assistantPageName).then(addResultCards);
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
