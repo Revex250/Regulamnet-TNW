@@ -5,7 +5,8 @@
   var DOC_LABELS = {
     regulament: "Regulament",
     rpeco: "Roleplay &amp; Economie",
-    noutati: "Noutăți"
+    noutati: "Noutăți",
+    ghid: "Ghid & comunitate"
   };
   function docLabelFor(e, currentPage) {
     return e.page === currentPage ? "" : (DOC_LABELS[e.doc] || "");
