@@ -24,6 +24,11 @@
 </head>
 <body>
 
+<div class="launch-banner" id="launchBanner" data-target="2026-12-21T17:00:00+02:00">
+  <span class="launch-banner-dot" aria-hidden="true"></span>
+  <span class="launch-banner-text">Lansare în <strong id="launchCountdownText">se calculează&hellip;</strong></span>
+</div>
+
 <div class="topbar">
   <button class="nav-toggle" aria-label="Deschide meniul" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
   <img src="assets/logo.png" alt="Emblema The New World">
@@ -96,7 +101,7 @@ COMPLETARE LA REGULAMENTUL PRINCIPAL
       </div>
       <div class="doc-section" id="docsec-intro"><h2 id="cum-funcționează-această-pagină">Cum funcționează această pagină</h2><p>Aici apar, pe măsură ce se întâmplă, toate schimbările aduse regulamentului, evenimentele programate pe server și anunțurile importante ale staff-ului — ca să nu mai fie nevoie să cauți prin istoricul de Discord ce s-a schimbat. Cele mai noi intrări sunt mereu primele.</p><section class="update-entry" id="decembrie-2026-data-lansării-cel-târziu-luni">
 <h2>18 decembrie 2026 — Data lansării: cel târziu luni</h2>
-<p><strong>[Anunț]</strong> Pregătirile sunt pe ultima sută de metri — <strong>The New World se lansează cel târziu luni, 21 decembrie</strong>, iar dacă totul merge conform planului, serverul ar putea fi gata chiar mai devreme, până la finalul acestui weekend.</p>
+<p><strong>[Anunț]</strong> Pregătirile sunt pe ultima sută de metri — <strong>The New World se lansează cel târziu luni, 21 decembrie, ora 17:00</strong>, iar dacă totul merge conform planului, serverul ar putea fi gata chiar mai devreme, până la finalul acestui weekend. Un cronometru live, sus pe site, arată mereu timpul rămas.</p>
 <p>Până atunci, e momentul bun să citești regulamentul cu atenție (ai site-ul chiar aici) ca să știi deja cum funcționează așezările, raidurile, asediile și războaiele înainte să intri prima dată pe hartă. Orice nelămurire, tichet pe Discord.</p>
 </section><section class="update-entry" id="decembrie-2026-lansarea-site-ului-interactiv">
 <h2>17 decembrie 2026 — Lansarea site-ului interactiv</h2>
@@ -145,6 +150,7 @@ COMPLETARE LA REGULAMENTUL PRINCIPAL
   </form>
 </div>
 
+<script src="assets/countdown.js"></script>
 <script src="assets/search.js"></script>
 <script>
 (function () {

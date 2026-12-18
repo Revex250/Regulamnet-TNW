@@ -24,6 +24,11 @@
 </head>
 <body>
 
+<div class="launch-banner" id="launchBanner" data-target="2026-12-21T17:00:00+02:00">
+  <span class="launch-banner-dot" aria-hidden="true"></span>
+  <span class="launch-banner-text">Lansare în <strong id="launchCountdownText">se calculează&hellip;</strong></span>
+</div>
+
 <div class="topbar">
   <button class="nav-toggle" aria-label="Deschide meniul" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
   <img src="assets/logo.png" alt="Emblema The New World">
@@ -1590,6 +1595,7 @@
   </form>
 </div>
 
+<script src="assets/countdown.js"></script>
 <script src="assets/search.js"></script>
 <script>
 (function () {
