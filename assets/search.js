@@ -3,6 +3,7 @@
   // different document than the one you're currently reading. Add an entry
   // here whenever a new page/doc is added to the site.
   var DOC_LABELS = {
+    acasa: "Acasă",
     regulament: "Regulament",
     rpeco: "Roleplay &amp; Economie",
     noutati: "Noutăți",
