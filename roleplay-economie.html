@@ -31,9 +31,12 @@
   </div>
 
   <div class="topbar">
-    <button class="nav-toggle" aria-label="Deschide meniul" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+    <button class="nav-toggle" aria-label="Deschide meniul" onclick="document.body.classList.toggle('nav-open'); document.body.classList.remove('doc-menu-open')">&#9776;</button>
     <img src="assets/logo.png" alt="Emblema The New World">
-    <span class="name">Roleplay și Economie</span>
+    <button class="doc-menu-toggle" id="docMenuToggle" type="button" aria-expanded="false" aria-controls="mobileDocMenu" onclick="document.body.classList.toggle('doc-menu-open'); this.setAttribute('aria-expanded', document.body.classList.contains('doc-menu-open'))">
+      <span class="name">Roleplay & Economie</span>
+      <svg class="doc-menu-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
   </div>
 
   <nav class="doc-topbar" aria-label="Alege documentul">
@@ -58,6 +61,30 @@
       <span>Personaje</span>
     </a>
   </nav>
+
+  <div class="mobile-doc-menu" id="mobileDocMenu">
+    <a href="index.html" class="doc-tab ">
+      <svg class="doc-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H17a1 1 0 0 1 1 1v16.5a.5.5 0 0 1-.724.447L15 18.618l-2.276 1.33a.5.5 0 0 1-.448 0L10 18.618l-2.276 1.33A.5.5 0 0 1 7 19.5V7H5.5a.5.5 0 0 1-.5-.5v-2Zm2.5-1A1.5 1.5 0 0 0 6 4.5V6h11V4H7.5a1.5 1.5 0 0 0 0 0Z"/></svg>
+      <span>Regulament</span>
+    </a>
+    <a href="roleplay-economie.html" class="doc-tab active">
+      <svg class="doc-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.25v9.5M14.6 9.4c0-.9-1.1-1.6-2.6-1.6s-2.6.7-2.6 1.6c0 2.3 5.2.9 5.2 3.2 0 .9-1.1 1.6-2.6 1.6s-2.6-.7-2.6-1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>Roleplay &amp; Economie</span>
+    </a>
+    <a href="noutati.html" class="doc-tab ">
+      <svg class="doc-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2l5.2 3.47a.5.5 0 0 0 .78-.42V5.95a.5.5 0 0 0-.78-.42L6 9H4a1 1 0 0 0-1 1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M17.5 8.5a5 5 0 0 1 0 7M20 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>Noutăți</span>
+    </a>
+    <a href="ghid.html" class="doc-tab ">
+      <svg class="doc-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m14.8 9.2-1.4 4.6-4.6 1.4 1.4-4.6 4.6-1.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span>Ghid &amp; comunitate</span>
+    </a>
+    <a href="personaje.html" class="doc-tab ">
+      <svg class="doc-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 14 9l6 .3-4.6 3.9L16.8 19 12 15.6 7.2 19l1.4-5.8L4 9.3 10 9Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      <span>Personaje</span>
+    </a>
+  </div>
+  <button class="mobile-doc-menu-overlay" aria-label="Închide meniul de documente" onclick="document.body.classList.remove('doc-menu-open')"></button>
 </header>
 
 <div class="shell">
@@ -154,7 +181,7 @@ COMPLETARE LA REGULAMENTUL PRINCIPAL
 
         <div class="hero-actions">
           
-          <p class="pdf-link"><a href="Roleplay si Economie - The New World.pdf" download>&#11015; Descarcă PDF-ul acestui document</a></p>
+          
         </div>
       </div>
       <div class="doc-section" id="docsec-intro"><h2 id="despre-acest-document">Despre acest document</h2><p>Acest regulament <strong>completează</strong> Regulamentul principal al The New World — nu îl înlocuiește și nu îl contrazice. Sistemul de sancțiuni T1–T4, glosarul de termeni și procesul de contestații din regulamentul principal se aplică identic aici; nu sunt repetate în întregime.</p><p>Documentul are două părți:</p><ul>

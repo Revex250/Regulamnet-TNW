@@ -474,12 +474,120 @@ strong { color: var(--ink); }
   background: #ffe27a;
 }
 
+/* ---------- Mobile document switcher (dropdown, replaces the top bar) ---------- */
+.doc-menu-toggle {
+  display: none;
+}
+
+.mobile-doc-menu,
+.mobile-doc-menu-overlay {
+  display: none;
+}
+
 @media (max-width: 680px) {
-  .doc-tab {
-    padding: 0.65rem 0.75rem;
-    font-size: 0.8rem;
+  .doc-topbar {
+    display: none;
   }
-  .doc-tab span { max-width: 108px; overflow: hidden; text-overflow: ellipsis; }
+
+  .doc-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: none;
+    padding: 0.3rem 0.1rem;
+    cursor: pointer;
+    text-align: left;
+  }
+  .doc-menu-toggle .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .doc-menu-chevron {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--heading);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
+  }
+  body.doc-menu-open .doc-menu-chevron {
+    transform: rotate(180deg);
+  }
+
+  .mobile-doc-menu {
+    position: fixed;
+    left: 0.6rem;
+    right: 0.6rem;
+    top: 3.6rem;
+    z-index: 65;
+    background: var(--sidebar-bg, #163322);
+    border-radius: 12px;
+    padding: 0.4rem;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.35);
+    transform: translateY(-8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+  body.doc-menu-open .mobile-doc-menu {
+    display: block;
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-doc-menu .doc-tab {
+    display: flex;
+    width: 100%;
+    padding: 0.8rem 0.9rem;
+    border-radius: 9px;
+    font-size: 0.95rem;
+  }
+  .mobile-doc-menu .doc-tab:hover {
+    transform: none;
+  }
+  .mobile-doc-menu .doc-tab::after {
+    left: auto;
+    right: 0.9rem;
+    bottom: auto;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    transform: translateY(-50%) scale(0);
+  }
+  .mobile-doc-menu .doc-tab.active::after {
+    transform: translateY(-50%) scale(1);
+  }
+  .mobile-doc-menu .doc-tab.active {
+    background: rgba(255,255,255,0.1);
+  }
+  .mobile-doc-menu .doc-tab span {
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+  }
+
+  .mobile-doc-menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(0,0,0,0.35);
+    border: none;
+    padding: 0;
+  }
+  body.doc-menu-open .mobile-doc-menu-overlay {
+    display: block;
+  }
 }
 
 .launch-banner-dot {
