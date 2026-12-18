@@ -6,7 +6,8 @@
     regulament: "Regulament",
     rpeco: "Roleplay &amp; Economie",
     noutati: "Noutăți",
-    ghid: "Ghid & comunitate"
+    ghid: "Ghid & comunitate",
+    personaje: "Personaje"
   };
   function docLabelFor(e, currentPage) {
     return e.page === currentPage ? "" : (DOC_LABELS[e.doc] || "");
