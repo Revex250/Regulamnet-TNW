@@ -970,7 +970,7 @@
 <tr class="even">
 <td>Capitala țintă are imunitate</td>
 <td>NU</td>
-<td>Orașele noi au 2 săptămâni de imunitate. Un alt oraș nou al națiunii atacate nu se pierde cât are imunitate.</td>
+<td>Orașele noi și națiunile abia ieșite dintr-un război în care au fost atacate au 2 săptămâni de imunitate. Un alt oraș nou al națiunii atacate nu se pierde cât are imunitate.</td>
 </tr>
 <tr class="odd">
 <td>Ești în armistițiu cu ținta</td>
@@ -1019,7 +1019,7 @@
 </tr>
 <tr class="odd">
 <td>Sâmbătă, 18:30–20:30 UTC</td>
-<td>Se luptă pentru steag; armele de asediu sparg blocuri. Dacă punctul cade, steagul trece la următorul și lupta continuă acolo după 10 minute.</td>
+<td>Se luptă pentru steag; armele de asediu sparg blocuri. Dacă punctul cade, steagul trece la următorul și lupta continuă acolo după 10 minute (cel mult 2 puncte pe seară).</td>
 <td>Nu intră cei neimplicați.</td>
 </tr>
 <tr class="even">
@@ -1042,10 +1042,12 @@
 <li>Un război ține <strong>2 săptămâni</strong>, adică două weekenduri de luptă. Dacă este aprobat vineri sau în weekend, primul weekend de luptă este cel următor.</li>
 <li>Steagul îl ia și îl pune conducătorul națiunii care a declarat războiul sau un General, la cel mult 32 de blocuri de punctul etapei. Punctele le alege serverul și se văd în meniu, la Organizații, Lupte.</li>
 <li>Dacă atacatorii pierd o bătălie, repetă aceeași etapă în weekendul următor. Nu pierd chunk-uri.</li>
-<li>Cât ține războiul, orașele națiunii atacate nu pot pleca din ea și capitala nu se poate muta.</li>
+<li>Cât ține războiul, orașele națiunii atacate nu pot pleca din ea, nu se pot desființa și nu își pot micșora teritoriul, iar capitala nu se poate muta.</li>
+<li>O națiune se apără <strong>într-un singur război odată</strong>. Ceilalți pot intra ca aliați, în limita de la <a class="xref-link" href="#motive-de-război">12.2</a>.</li>
+<li>După război, națiunea care a fost atacată are <strong>2 săptămâni de imunitate</strong> față de toți. Cine declară război își pierde imunitatea.</li>
 <li>Un oraș ocupat sau o națiune cucerită se eliberează printr-o revoltă (vezi <a class="xref-link" href="#rezultatul-asediului">11.7</a>).</li>
 <li>Armele de asediu (tun, balistă, catapultă) se construiesc și se folosesc prin modul de Arme de Asediu. Recrutul <strong>Inginer de asediu</strong> (vezi <a class="xref-link" href="#recruiții-armata-de-săteni">13.6</a>) poate opera singur o balistă sau o catapultă, în locul unui jucător.</li>
-</ul><h2 id="limite-de-asedii">11.3 — Etapele războiului și teritoriul pierdut</h2><p>Exemplu pentru o națiune care are 100 de chunk-uri la începutul războiului:</p><table>
+</ul><h2 id="limite-de-asedii">11.3 — Etapele războiului și teritoriul pierdut</h2><p>La fiecare punct se pierd 20% din chunk-urile <strong>națiunii atacate</strong>, deci pierderea este la fel de grea pentru o națiune mică și pentru una mare. Exemplu pentru 100 de chunk-uri la începutul războiului:</p><table>
 <colgroup>
 <col style="width: 25%"/>
 <col style="width: 25%"/>
@@ -1092,10 +1094,70 @@
 <td>20</td>
 </tr>
 </tbody>
+</table><p>Pentru alte mărimi:</p><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Chunk-uri la început</th>
+<th>Puncte strategice</th>
+<th>Pierde la fiecare punct</th>
+<th>Îi rămân dacă le pierde pe toate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>200</td>
+<td>4</td>
+<td>40</td>
+<td>40</td>
+</tr>
+<tr class="even">
+<td>100</td>
+<td>4</td>
+<td>20</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>50</td>
+<td>4</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>25</td>
+<td>4</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0 (doar capitala)</td>
+<td>—</td>
+<td>1</td>
+</tr>
+</tbody>
 </table><ul>
 <li>La fiecare punct pierdut, <strong>20% din chunk-urile pe care le avea la începutul războiului</strong> trec la cel mai apropiat oraș al învingătorului.</li>
 <li>Se pierd întâi orașele cele mai îndepărtate de capitală, dinspre margine spre centru. Un oraș care își pierde și centrul trece cu totul la învingător, ca oraș ocupat; își păstrează Lordul.</li>
-<li>O națiune foarte mică poate avea mai puțin de 4 puncte strategice. Capitala este mereu ultima etapă.</li>
+<li>Pot cădea <strong>cel mult 2 puncte pe seară</strong>, iar capitala, mereu ultima etapă, se atacă <strong>abia în al doilea weekend</strong>.</li>
+<li>Orașele noi, cu imunitate, nu se numără și nu se pierd. Centrul capitalei rămâne mereu al națiunii învinse.</li>
 <li>Ce s-a cucerit rămâne cucerit și dacă războiul se termină înainte să cadă capitala.</li>
 </ul><h2 id="reguli-în-timpul-asediului">11.4 — Reguli în timpul bătăliei</h2><p>Pe scurt: doar armele de asediu sparg blocuri obișnuite, și doar în cele 2 ore de sesiune. În rest, toată lumea e limitată la cât de des poate construi sau distruge, ca lupta să rămână corectă pentru toți.</p><ul>
 <li>Atacatorii pot plasa și distruge arme de asediu, dar nu pot construi sau sparge blocuri obișnuite. În timpul sesiunii, fiecare jucător are o pauză de 60 de secunde între două acțiuni de plasare/distrugere (inclusiv lichide, ca apa sau lava).</li>
@@ -1109,7 +1171,7 @@
 </ul><h2 id="steagul-orașului">11.5 — Steagul și punctele</h2><p>Cum se câștigă, pe scurt: atacatorii stau lângă steag până strâng 420 de puncte.</p><ul>
 <li>Atacatorii primesc <strong>1 punct pe secundă</strong> cât stau la cel mult 8 blocuri de steag, la același nivel, fără niciun apărător acolo.</li>
 <li>Dacă lângă steag sunt și atacatori, și apărători, scorul stă pe loc. Dacă sunt doar apărători, scade cu 1 punct pe secundă. Dacă nu e nimeni, rămâne cât e.</li>
-<li>La <strong>420 de puncte</strong> (7 minute) atacatorii iau punctul. Steagul trece singur la etapa următoare, iar acolo lupta începe după 10 minute.</li>
+<li>La <strong>420 de puncte</strong> (7 minute) atacatorii iau punctul. Steagul trece singur la etapa următoare, iar acolo lupta începe după 10 minute. După două puncte luate în aceeași seară, se continuă în ziua următoare de luptă.</li>
 <li>Dacă nu strâng punctele până duminică la 20:30 UTC, apărătorii câștigă bătălia.</li>
 <li>Steagul nu poate fi spart sau mutat.</li>
 <li><strong>(T2)</strong> Punctul de reapariție al orașului și cel al taberei de asediu nu pot fi puse în turnuri înalte. Zona din jurul steagului trebuie să aibă o platformă plată — fără construcții defensive de tip „BedWars” (turnuri, obstacole artificiale).</li>
